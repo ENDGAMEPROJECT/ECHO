@@ -10,7 +10,7 @@
    point an exported room at their own LRS without rebuilding anything.
    ============================================================ */
 
-const BASE = import.meta.env.BASE_URL || '/';
+const BASE = import.meta.env?.BASE_URL || '/';
 let config = null;
 
 /** Load config.json if it is there. Safe to call once, before anything reads. */
@@ -30,8 +30,8 @@ const at = (path) => path.split('.').reduce((o, k) => (o == null ? undefined : o
  * The LRS to report to, or an empty string for no reporting. config.json wins;
  * otherwise whatever the build carries.
  */
-export const xapiEndpoint = () => at('xapi.endpoint') || import.meta.env.VITE_XAPI_ENDPOINT || '';
-export const xapiAuth = () => at('xapi.auth') || import.meta.env.VITE_XAPI_AUTH || '';
+export const xapiEndpoint = () => at('xapi.endpoint') || import.meta.env?.VITE_XAPI_ENDPOINT || '';
+export const xapiAuth = () => at('xapi.auth') || import.meta.env?.VITE_XAPI_AUTH || '';
 
 /** 'history' or 'hash' — 'hash' suits hosts that cannot rewrite unknown paths. */
 export const routerMode = () => at('router') || 'history';
