@@ -37,7 +37,10 @@ export const Header = () => {
           Clickable to navigate to home page (/)
         */}
         <img
-          src={roomSetting("branding.logo", assetPath("/assets/echo-logo.png"))}
+          /* The resolver has to wrap the room's logo, not just the fallback:
+             a logo uploaded in the authoring tool is a path into the content
+             bundle ("media/…"), which only assetPath knows how to find. */
+          src={assetPath(roomSetting("branding.logo", "/assets/echo-logo.png"))}
           alt="ECHO logo"
           className="header-logo"
           onClick={() => navigate("/")}
