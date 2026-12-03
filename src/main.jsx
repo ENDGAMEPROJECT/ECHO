@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import ReactDOM from "react-dom/client";
+import { dismissBootScreen } from "./boot.js";
 import "./index.css";
 import App from "./App.jsx";
 import { makeServer } from "./server.jsx";
@@ -67,6 +68,14 @@ makeServer({ language: initialLanguage });
    time, so the same build serves both. */
 const Router = routerMode() === "hash" ? HashRouter : BrowserRouter;
 
+/* Takes the boot screen down on the first commit — the moment there is
+   something behind it to see. Mounted inside the tree rather than called after
+   root.render(), which returns before React has painted anything. */
+function BootDone() {
+  useEffect(() => { dismissBootScreen(); }, []);
+  return null;
+}
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
@@ -78,6 +87,7 @@ root.render(
               <StatsProvider>
                 <OSProvider>
                   <MessagesProvider>
+                    <BootDone />
                     <App />
                   </MessagesProvider>
                 </OSProvider>
