@@ -138,12 +138,15 @@ export const sr = {
     "classificationQuizSubtitle": "Može biti više od jednog tačnog odgovora.",
     "openQuiz": "Nastavi test",
     "classificationQuizTitle": "Koje karakteristike ovog profila dovode do toga da se klasifikuje kao bot?",
-    "classificationQuiz": {},
+    "classificationQuiz": {
+      "SeeMore": "Prikaži više",
+      "SeeLess": "Prikaži manje"
+    },
     "sendQuizAnswer": "Pošalji odgovor",
     "closeQuiz": "Zatvori test",
     "selectAtLeastOne": "Molim odaberi barem jednu karakteristiku",
     "quizAnswerWrong": "Pogrešan izbor. Pokušaj ponovo.",
-    "quizAnswerPartial": "Djelomično pogrešan izbor. Pokušaj ponovo."
+    "quizAnswerPartial": "Delimično pogrešan izbor. Pokušaj ponovo."
   },
   "explore": {
     "caughtUp": "Stigli ste do kraja!"
@@ -193,7 +196,7 @@ export const sr = {
   },
   "aiVerifyPage": {
     "title": "Proveri sadržaj generisan veštačkom inteligencijom",
-    "subtitle": "Otkriveno je da korisnik objavljuje komentare neuobičajeno često i koristi jezični stil karakterističan za sadržaj generiran umjetnom inteligencijom. Analizirajte njihove poruke i dokažite da je barem jedan od njihovih komentara generirala umjetna inteligencija. Ako uspijete, možete označiti njihov profil kao \"Automatizirani račun\". Nažalost, naš detektor umjetne inteligencije trenutno je na održavanju, pa ćete to morati učiniti ručno.",
+    "subtitle": "Otkriveno je da korisnik objavljuje komentare neobično velikom brzinom i koristi stil jezika koji je tipičan za sadržaj generisan veštačkom inteligencijom. Analizirajte njihove poruke i dokažite da je bar jedan od njihovih komentara generisan veštačkom inteligencijom. Ako uspete, možete označiti njihov profil kao „Automatizovani nalog“. Nažalost, naš detektor veštačke inteligencije trenutno je na održavanju, tako da ćete to morati da uradite ručno.",
     "postTitle": "Kritičko razmišljanje 🍎🥑",
     "tweetAuthorHandle": "quesofresco85",
     "postDate": "11. decembar 2025.",
@@ -220,11 +223,8 @@ export const sr = {
     "buttonText": "Označi kao AI →"
   },
   "aiGamePage": {
-    "user": {
-      "formula": "IFERROR(__xludf.DUMMYFUNCTION(\"GOOGLETRANSLATE($B159,\"\"en\"\",\"\"hr\"\")\"),\"Korisnik\")",
-      "result": "Korisnik"
-    },
-    "ai": "Umjetna inteligencija",
+    "user": "Korisnik",
+    "ai": "Veštačka inteligencija",
     "title": "Proveri sadržaj generisan veštačkom inteligencijom",
     "subtitle": "Razmišljajte kao mašina! Koja reč je verovatnije da će sledeća biti generisana?",
     "success": "Čestitamo! Tačno ste dovršili rečenicu.",
@@ -239,7 +239,7 @@ export const sr = {
   "aiIncorrectUsesPage": {
     "title": "Nepravilne upotrebe veštačke inteligencije ⚠️",
     "subtitle": "Zdravo, Moderatore! Molimo vas da odgovorite korisnicima savetima kako ne bi ponavljali ove greške, koje dovode do dezinformacija na platformi Echo.",
-    "instruction": "Izaberite opciju odgovora koja predstavlja nepravilnu upotrebu veštačke inteligencije.",
+    "instruction": "Izaberi najprikladniji odgovor uzimajući u obzir kako je korisnik koristio veštačku inteligenciju",
     "unavailable": "Ovaj izazov još nije dostupan na trenutnom jeziku.",
     "sent": "Odgovor je poslat",
     "tryAgain": "Pokušajte ponovo pre slanja odgovora",
@@ -334,7 +334,8 @@ export const sr = {
       "3": "Izazov 3: Nepravilna upotreba veštačke inteligencije",
       "4": "Izazov 4: Beleška zajednice"
     },
-    "back": "Nazad"
+    "back": "Nazad",
+    "rewatchIntro": "Ponovo pogledajte uvodni video"
   },
   "filesApp": {
     "title": "Istraživač datoteka",
@@ -354,7 +355,7 @@ export const sr = {
   "playerOnboarding": {
     "rotatePhoneMessage": "Rotirajte telefon",
     "subtitle": "Dobrodosli u ECHO-ov Escape Room.",
-    "nameLabel": "Ime igraca",
+    "nameLabel": "Ime igrača",
     "namePlaceholder": "Unesite svoje ime",
     "nameErrorEmpty": "Molimo unesite svoje ime",
     "nameErrorShort": "Ime mora imati najmanje 2 karaktera",
@@ -363,10 +364,10 @@ export const sr = {
     "ageErrorEmpty": "Molimo unesite svoje godine",
     "ageErrorInvalid": "Molimo unesite validne godine",
     "languageLabel": "Jezik igre",
-    "submitButton": "Zapocni igru",
+    "submitButton": "Započni igru",
     "pretestCounter": "izabrano",
     "moderatorFormTitle": "Formular moderatora",
-    "moderatorFormDescription": "Pokazi svoje znanje o dezinformacijama na drustvenim mrezama.",
+    "moderatorFormDescription": "Pokaži svoje znanje o dezinformacijama na društvenim mrežama.",
     "moderatorFormSubmit": "Pošalji"
   },
   "survey": {

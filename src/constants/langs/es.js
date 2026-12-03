@@ -239,7 +239,7 @@ export const es = {
   "aiIncorrectUsesPage": {
     "title": "Detecta usos incorrectos de IA ⚠️",
     "subtitle": "¡Hola Moderador! Por favor, responde a los usuarios con consejos para que no repitan estos errores, que están generando desinformación en Echo.",
-    "instruction": "Selecciona la respuesta que representa un uso incorrecto de IA.",
+    "instruction": "Selecciona la respuesta más adecuada teniendo en cuenta cómo el usuario ha utilizado la IA",
     "unavailable": "Este reto aun no esta disponible en el idioma actual.",
     "sent": "Respuesta enviada",
     "tryAgain": "Intentalo de nuevo antes de enviar una respuesta",

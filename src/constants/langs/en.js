@@ -239,7 +239,7 @@ export const en = {
   "aiIncorrectUsesPage": {
     "title": "AI incorrect uses ⚠️",
     "subtitle": "Hello Moderator! Please reply to users with advice so they don't repeat these mistakes, which are leading to misinformation on Echo.",
-    "instruction": "Select the reply option that represents an incorrect use of AI.",
+    "instruction": "Select the most suitable response taking into account how the user has employed AI",
     "unavailable": "This challenge is not available in the current language yet.",
     "sent": "Reply sent",
     "tryAgain": "Try again before sending a reply",

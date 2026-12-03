@@ -223,10 +223,7 @@ export const fi = {
     "buttonText": "Vahvista tekoälyksi →"
   },
   "aiGamePage": {
-    "user": {
-      "formula": "IFERROR(__xludf.DUMMYFUNCTION(\"GOOGLETRANSLATE($B159,\"\"en\"\",\"\"fi\"\")\"),\"Käyttäjä\")",
-      "result": "Käyttäjä"
-    },
+    "user": "Käyttäjä",
     "ai": "Tekoäly",
     "title": "Vahvista tekoälyn tuottama sisältö",
     "subtitle": "Ajattele kuin kone! Mikä sana todennäköisimmin luodaan seuraavaksi?",
@@ -242,7 +239,7 @@ export const fi = {
   "aiIncorrectUsesPage": {
     "title": "Tekoälyn väärää käyttöä ⚠️",
     "subtitle": "Hei Moderaattori! Vastaa käyttäjille neuvoen siten, että he eivät toista virheitä jotka johtavat väärään tietoon Echossa.",
-    "instruction": "Valitse vastausvaihtoehto, joka edustaa tekoälyn väärää käyttöä.",
+    "instruction": "Valitse sopivin vastaus ottaen huomioon, miten käyttäjä on hyödyntänyt tekoälyä",
     "unavailable": "Tämä haaste ei ole vielä saatavilla kielelläsi.",
     "sent": "Vastaus lähetetty",
     "tryAgain": "Yritä uudestaan ennen vastauksen lähettämistä",
