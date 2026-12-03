@@ -1,5 +1,6 @@
 import React, { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import "./SocialMediaApp.css";
+import { roomSetting } from "../../content/external.js";
 import { useOS } from "../../contexts/OSProvider";
 import { NavRoutes } from "../../Routes/NavRoutes";
 import { FaTimes, FaMinus, FaEye, FaEyeSlash } from "react-icons/fa";
@@ -190,8 +191,9 @@ export const SocialMediaApp = ({ mode = "window" }) => {
     // Prevent default form submission behavior
     event.preventDefault();
     
-    // Validate hardcoded credentials
-    const isValid = username === "echo" && password === "MintAI_mod";
+    // The moderator login, from the content bundle when there is one.
+    const isValid = username === roomSetting("credentials.username", "echo")
+      && password === roomSetting("credentials.password", "MintAI_mod");
     
     if (isValid) {
       // Persist login state to sessionStorage
@@ -325,7 +327,7 @@ export const SocialMediaApp = ({ mode = "window" }) => {
                     type={isPasswordVisible ? "text" : "password"}
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
-                    placeholder="MintAI_mod"
+                    placeholder={roomSetting("credentials.password", "MintAI_mod")}
                     autoComplete="current-password"
                   />
                   

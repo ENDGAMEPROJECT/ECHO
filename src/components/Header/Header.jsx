@@ -1,4 +1,5 @@
 import "./Header.css";
+import { roomSetting } from "../../content/external.js";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 // Import attention-seeking animation effect from react-awesome-reveal
@@ -36,7 +37,7 @@ export const Header = () => {
           Clickable to navigate to home page (/)
         */}
         <img
-          src={assetPath("/assets/echo-logo.png")}
+          src={roomSetting("branding.logo", assetPath("/assets/echo-logo.png"))}
           alt="ECHO logo"
           className="header-logo"
           onClick={() => navigate("/")}

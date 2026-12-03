@@ -1,8 +1,12 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from "react";
+import { roomSetting } from "../content/external.js";
 import { useXAPI, XAPI_VERBS, ECHO_ACTIVITIES } from "./XAPIProvider.jsx";
 
-// 20-minute escape room timer
-const ESCAPE_TIMER_DURATION_MS = 20 * 60 * 1000;
+/* 20-minute escape room timer, unless a content bundle sets its own.
+   Deliberately a function: modules are evaluated before the bundle has been
+   fetched, so reading the setting at import time would always get the default
+   and a room's own duration would be silently ignored. */
+const ESCAPE_TIMER_DURATION = () => roomSetting("timer.durationMs", 20 * 60 * 1000);
 
 // Flash animation intervals
 const ESCAPE_TIMER_FLASH_INTERVAL_MS = 5 * 60 * 1000;  // Every 5 min
@@ -151,12 +155,12 @@ export const StatsProvider = ({ children }) => {
     }
 
     // Timer not started: return full duration (20 minutes)
-    if (!startedAt) return ESCAPE_TIMER_DURATION_MS;
+    if (!startedAt) return ESCAPE_TIMER_DURATION();
 
     // Timer started: calculate remaining time
     // Use paused time as reference if paused, otherwise use current time
     const referenceNow = pausedAt || Date.now();
-    return Math.max(0, ESCAPE_TIMER_DURATION_MS - (referenceNow - startedAt));
+    return Math.max(0, ESCAPE_TIMER_DURATION() - (referenceNow - startedAt));
   });
 
   const [escapeTimerFlashTick, setEscapeTimerFlashTick] = useState(0);
@@ -277,12 +281,12 @@ export const StatsProvider = ({ children }) => {
   // Mark final challenge complete: calculate results, send xAPI, freeze timer
   const completeChallengeFinal = () => {
     const completedAt = Date.now();
-    const elapsedMs = escapeTimerStartedAt ? completedAt - escapeTimerStartedAt : ESCAPE_TIMER_DURATION_MS;
+    const elapsedMs = escapeTimerStartedAt ? completedAt - escapeTimerStartedAt : ESCAPE_TIMER_DURATION();
     const remaining = escapeTimerStartedAt
-      ? Math.max(0, ESCAPE_TIMER_DURATION_MS - elapsedMs)
+      ? Math.max(0, ESCAPE_TIMER_DURATION() - elapsedMs)
       : 0;
-    const completedWithinTime = elapsedMs <= ESCAPE_TIMER_DURATION_MS;
-    const escapeDurationMs = ESCAPE_TIMER_DURATION_MS - remaining;
+    const completedWithinTime = elapsedMs <= ESCAPE_TIMER_DURATION();
+    const escapeDurationMs = ESCAPE_TIMER_DURATION() - remaining;
 
     console.log("📌 completeChallengeFinal called", {
       escapeTimerStartedAt,
@@ -359,8 +363,8 @@ export const StatsProvider = ({ children }) => {
     sessionStorage.setItem("escapeTimerStartedAt", String(startedAt));
     setEscapeTimerStartedAt(startedAt);
     setEscapeTimerPausedAt(null);
-    setEscapeTimerRemainingMs(ESCAPE_TIMER_DURATION_MS);
-    previousRemainingMsRef.current = ESCAPE_TIMER_DURATION_MS;
+    setEscapeTimerRemainingMs(ESCAPE_TIMER_DURATION());
+    previousRemainingMsRef.current = ESCAPE_TIMER_DURATION();
   };
 
   // Pause the 20-minute countdown until resumed
@@ -399,7 +403,7 @@ export const StatsProvider = ({ children }) => {
       // Calculate remaining time
       // Use paused time as reference if paused, otherwise use current time
       const referenceNow = escapeTimerPausedAt || Date.now();
-      const remaining = Math.max(0, ESCAPE_TIMER_DURATION_MS - (referenceNow - escapeTimerStartedAt));
+      const remaining = Math.max(0, ESCAPE_TIMER_DURATION() - (referenceNow - escapeTimerStartedAt));
       const previousRemaining = previousRemainingMsRef.current;
       setEscapeTimerRemainingMs(remaining);
 
@@ -565,7 +569,7 @@ export const StatsProvider = ({ children }) => {
     markChallengeFinalInstructionsRead,           // Function to mark as read
 
     // ===== ESCAPE TIMER STATE & CONTROL =====
-    escapeTimerDurationMs: ESCAPE_TIMER_DURATION_MS,    // Full duration (20 minutes in ms)
+    escapeTimerDurationMs: ESCAPE_TIMER_DURATION(),    // Full duration (20 minutes in ms)
     escapeTimerStarted: Boolean(escapeTimerStartedAt),  // Has timer been started?
     escapeTimerStartedAt: escapeTimerStartedAt,           // Timestamp when started
     escapeTimerPaused: Boolean(escapeTimerPausedAt),    // Is timer paused?

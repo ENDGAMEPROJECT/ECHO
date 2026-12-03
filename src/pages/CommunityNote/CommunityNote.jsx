@@ -7,7 +7,8 @@ import { usePosts } from "../../contexts/PostsProvider.jsx"; // Create posts (fi
 import { useLoggedInUser } from "../../contexts/LoggedInUserProvider.jsx"; // Current user data
 import { useXAPI, XAPI_VERBS, ECHO_ACTIVITIES } from "../../contexts/XAPIProvider.jsx"; // xAPI learning events
 import { IoMdClose } from "../../utils/icons.jsx"; // Close button icon
-import statementsData from "./CommunityNoteStatements.json"; // Statements to display (multi-language)
+import statementsData from "./CommunityNoteStatements.json";
+import { externalFinal } from "../../content/external.js"; // Statements to display (multi-language)
 import { assetPath } from "../../utils/assetPath"; // Asset path helper
 import "./CommunityNote.css";
 
@@ -41,7 +42,8 @@ export const CommunityNote = ({ setIsCreateNewPostClicked, className = "modal-co
 
   // Get statements in current language and shuffle them
   const statements = useMemo(
-    () => (statementsData[currentLang] || statementsData.en || []).sort(() => Math.random() - 0.5),
+    () => { const s = externalFinal() ?? statementsData;
+      return (s[currentLang] || s.en || []).sort(() => Math.random() - 0.5); },
     [currentLang]
   );
   // Count how many correct statements must be selected

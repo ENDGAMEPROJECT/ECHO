@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
+import { roomVideo, withRoomVariables } from "../../content/external.js";
 import "./HintsApp.css";
 // Import OS context for app management (open, close, minimize)
 import { useOS } from "../../contexts/OSProvider";
@@ -10,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { FaTimes, FaMinus, FaLightbulb, FaChevronLeft, FaPlay } from "react-icons/fa";
 // Import hints data in multiple languages (JSON format)
 import hintsDataRaw from "./HintsData.json";
+import { externalHints } from "../../content/external.js";
 // Import xAPI tracking for learning analytics
 import { useXAPI, XAPI_VERBS } from "../../contexts/XAPIProvider";
 // Import utility function to resolve asset paths
@@ -108,7 +110,8 @@ export const HintsApp = () => {
    * Get hints for the current language from JSON data
    * Falls back to English if current language not available
    */
-  const langHints = hintsDataRaw[lang] ?? hintsDataRaw["en"] ?? {};
+  const hintsData = externalHints() ?? hintsDataRaw;
+  const langHints = hintsData[lang] ?? hintsData["en"] ?? {};
   /**
    * Get array of hints for the current puzzle
    * Empty array if puzzle has no hints
@@ -177,7 +180,7 @@ export const HintsApp = () => {
    * Returns null if no intro video is being shown
    */
   const introVideoSrc = showIntroVideo
-    ? assetPath(`/assets/intro${showIntroVideo}_${lang}.mp4`)
+    ? roomVideo(`intro${showIntroVideo}`, lang, assetPath(`/assets/intro${showIntroVideo}_${lang}.mp4`))
     : null;
 
   /**
@@ -340,12 +343,12 @@ export const HintsApp = () => {
               </button>
               {/* Display the context/category of the hint */}
               <div className="hints-clue-context">
-                {currentHints[selectedContext].context}
+                {withRoomVariables(currentHints[selectedContext].context)}
               </div>
               {/* Display the actual clue text */}
               <div className="hints-clue-box">
                 <FaLightbulb className="hints-clue-icon" />
-                <p>{currentHints[selectedContext].clue}</p>
+                <p>{withRoomVariables(currentHints[selectedContext].clue)}</p>
               </div>
             </div>
           )}

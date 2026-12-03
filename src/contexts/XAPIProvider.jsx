@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
+import { xapiEndpoint, xapiAuth } from "../content/config.js";
 
 /**
  * XAPIContext - Learning analytics provider for xAPI statements
@@ -7,8 +8,8 @@ import React, { createContext, useContext, useState, useCallback, useEffect } fr
 const XAPIContext = createContext();
 
 // LRS configuration from environment variables
-const XAPI_ENDPOINT = import.meta.env.VITE_XAPI_ENDPOINT;
-const XAPI_AUTH = import.meta.env.VITE_XAPI_AUTH;
+// Read at use time, not at import time: config.json is fetched during boot,
+// so a value captured here would always be the one baked into the build.
 
 const getBasicAuthHeader = (authValue) => {
   if (!authValue) return "";
@@ -17,7 +18,7 @@ const getBasicAuthHeader = (authValue) => {
   return /^Basic\s+/i.test(trimmedAuth) ? trimmedAuth : `Basic ${trimmedAuth}`;
 };
 
-const XAPI_AUTH_HEADER = getBasicAuthHeader(XAPI_AUTH);
+const XAPI_AUTH_HEADER = () => getBasicAuthHeader(xapiAuth());
 
 // Base IRIs for ENDGAME project
 const ENDGAME_BASE = "https://endgameproject.github.io/xapi";
@@ -206,10 +207,10 @@ export const XAPIProvider = ({ children }) => {
 
   // Verify xAPI is properly configured on mount
   useEffect(() => {
-    const configured = !!(XAPI_ENDPOINT && XAPI_AUTH_HEADER);
+    const configured = !!(xapiEndpoint() && XAPI_AUTH_HEADER());
     setIsConfigured(configured);
     if (!configured && isDev) {
-      console.warn("xAPI is not fully configured. Check VITE_XAPI_ENDPOINT and VITE_XAPI_AUTH in .env");
+      console.warn("xAPI is not configured. Set xapi.endpoint and xapi.auth in config.json, or VITE_XAPI_ENDPOINT / VITE_XAPI_AUTH in .env");
     }
   }, [isDev]);
 
@@ -343,12 +344,12 @@ export const XAPIProvider = ({ children }) => {
     try {
       if (isDev) console.log("[xAPI] Sending:", verb?.display?.en || verb, object?.id || object);
 
-      const response = await fetch(`${XAPI_ENDPOINT}/statements`, {
+      const response = await fetch(`${xapiEndpoint()}/statements`, {
         method: "POST",
         keepalive: Boolean(options?.keepalive),
         headers: {
           "Content-Type": "application/json",
-          "Authorization": XAPI_AUTH_HEADER,
+          "Authorization": XAPI_AUTH_HEADER(),
           "X-Experience-API-Version": "1.0.3",
         },
         body: JSON.stringify(statement),

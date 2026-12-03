@@ -5,6 +5,7 @@ import { en } from './constants/langs/en.js';
 import { es } from './constants/langs/es.js';
 import { sr } from './constants/langs/sr.js';
 import { fi } from './constants/langs/fi.js';
+import { externalLocales, roomVariables } from './content/external.js';
 
 // init i18next
 // detect user language
@@ -44,5 +45,30 @@ i18n
       lookupLocalStorage: 'i18nextLng',
     }
   });
+
+/**
+ * Swap in the interface text from an external content bundle, if one was
+ * loaded. Called once at boot, before React renders. Without a bundle this
+ * does nothing and the compiled-in strings stand.
+ */
+export function applyExternalLocales() {
+  /* Make the room's own settings available to every string, so a briefing can
+     say {{credentials.password}} instead of repeating a password that may have
+     changed. Set here rather than at init: the bundle is fetched during boot,
+     after this module has already been evaluated. */
+  i18n.options.interpolation = {
+    ...i18n.options.interpolation,
+    defaultVariables: { ...roomVariables() },
+  };
+
+  const locales = externalLocales();
+  if (!locales) return;
+  for (const [lang, tree] of Object.entries(locales)) {
+    if (!tree) continue;
+    // deep + overwrite: a bundle may supply only part of the tree.
+    i18n.addResourceBundle(lang, 'translation', tree, true, true);
+  }
+  i18n.options.supportedLngs = Object.keys(locales);
+}
 
 export default i18n;

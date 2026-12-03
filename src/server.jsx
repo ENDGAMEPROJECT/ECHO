@@ -8,6 +8,8 @@ import { usersFI } from "./backend/db/users_fi.jsx";
 import { postsSR } from "./backend/db/posts_sr.jsx";
 import { usersSR } from "./backend/db/users_sr.jsx";
 import { postsECHO } from "./backend/db/posts_echo.jsx";
+import { externalSeeds } from "./content/external.js";
+import { xapiEndpoint } from "./content/config.js";
 import {
   createPostHandler,
   getAllpostsHandler,
@@ -58,7 +60,10 @@ export function makeServer({ environment = "development", language = "es" } = {}
 
   // Obtener los datos según el idioma
   const normalizedLanguage = language.split('-')[0].toLowerCase();
-  const { users, posts } = dataByLanguage[normalizedLanguage] || dataByLanguage.es;
+  // An external bundle wins; otherwise the compiled-in database is used.
+  const external = externalSeeds(normalizedLanguage);
+  const { users, posts } = external ?? (dataByLanguage[normalizedLanguage] || dataByLanguage.es);
+  const echoPosts = external?.postsECHO ?? postsECHO;
   
   console.log('🔄 Inicializando servidor con idioma:', normalizedLanguage);
   console.log('📊 Usuarios a cargar:', users.length);
@@ -87,7 +92,7 @@ export function makeServer({ environment = "development", language = "es" } = {}
         })
       );
       posts.forEach((item) => server.create("post", { ...item }));
-      postsECHO.forEach((item) => server.create("post", { ...item }));
+      echoPosts.forEach((item) => server.create("post", { ...item }));
       
       console.log('✅ Datos cargados - Usuarios:', server.db.users.length, 'Posts:', server.db.posts.length);
     },
@@ -142,10 +147,13 @@ export function makeServer({ environment = "development", language = "es" } = {}
       );
 
       // Allow xAPI requests to pass through to the real LRS
-      const xapiEndpoint = import.meta.env.VITE_XAPI_ENDPOINT;
-      if (xapiEndpoint) {
+      // Mirage intercepts every request, so the LRS has to be let through
+      // explicitly. The config is already loaded by the time the server is
+      // created — see main.jsx — or this would read nothing.
+      const endpoint = xapiEndpoint();
+      if (endpoint) {
         try {
-          const url = new URL(xapiEndpoint);
+          const url = new URL(endpoint);
           this.passthrough(`${url.origin}/**`);
         } catch (e) {
           // Invalid URL, skip passthrough

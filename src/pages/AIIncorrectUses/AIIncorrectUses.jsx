@@ -10,6 +10,7 @@ import { useStats } from "../../contexts/StatsProvider.jsx";
 import { useMessages } from "../../contexts/MessagesProvider.jsx";
 import { useXAPI, XAPI_VERBS, ECHO_ACTIVITIES } from "../../contexts/XAPIProvider.jsx";
 import challengeData from "./AIIncorrectUses.json";
+import { externalChallenge3 } from "../../content/external.js";
 import { assetPath } from "../../utils/assetPath";
 
 // Fisher-Yates shuffle algorithm
@@ -118,7 +119,8 @@ export const AIIncorrectUses = () => {
     // Dedup flag: prevents xAPI statements from firing multiple times
     // 3 random cases (selected once per language, persisted by ID)
     const challengeCases = useMemo(() => {
-        const allCases = challengeData[currentLang] || challengeData.en || [];
+        const source = externalChallenge3() ?? challengeData;
+        const allCases = source[currentLang] || source.en || [];
         if (allCases.length <= 3) return allCases;
 
         const selectionKey = `ai-incorrect:caseSelection:${currentLang}`;

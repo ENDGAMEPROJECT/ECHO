@@ -1,4 +1,5 @@
 import "./PlayerOnboarding.css";
+import { roomVideo } from "../../content/external.js";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 // xAPI tracker context for learning analytics - tracks player interactions
@@ -10,6 +11,7 @@ import { useXAPI, XAPI_VERBS, ECHO_ACTIVITIES, XAPI_EXTENSIONS } from "../../con
 import { useStats } from "../../contexts/StatsProvider.jsx";
 // Pre-test statements data (localized true/false statements for knowledge assessment)
 import statementsData from "../../pages/CommunityNote/CommunityNoteStatements.json";
+import { externalFinal } from "../../content/external.js";
 // Utility for resolving asset paths (videos, images, etc.)
 import { assetPath } from "../../utils/assetPath";
 
@@ -114,7 +116,8 @@ export const PlayerOnboarding = ({ onComplete }) => {
   // Each statement has: id, text, correct (boolean)
   // Memoized to avoid recomputation on every render
   const statements = useMemo(
-    () => statementsData[selectedLanguage] || statementsData.en || [],
+    () => { const s = externalFinal() ?? statementsData;
+      return s[selectedLanguage] || s.en || []; },
     [selectedLanguage]
   );
 
@@ -145,7 +148,10 @@ export const PlayerOnboarding = ({ onComplete }) => {
    * @param {string} language - language code (en, es, fi, sr)
    * @returns {string} Full asset path to video file
    */
-  const getVideoPath = (introNumber, language) => assetPath(`/assets/intro${introNumber}_${language}.mp4`);
+  // A content bundle gives each intro a URL per language; otherwise the file
+  // shipped with the build is used.
+  const getVideoPath = (introNumber, language) =>
+    roomVideo(`intro${introNumber}`, language, assetPath(`/assets/intro${introNumber}_${language}.mp4`));
 
   /**
    * Asynchronously probes if a video file exists and is loadable

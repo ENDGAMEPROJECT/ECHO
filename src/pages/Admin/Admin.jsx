@@ -1,4 +1,5 @@
 import "./Admin.css";
+import { roomSetting } from "../../content/external.js";
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
@@ -111,7 +112,9 @@ export const Admin = () => {
             }
         }
 
-        // First visit: randomly select 3 bots and 2 humans
+        // First visit: sample bots and humans, in the numbers the room asks for.
+        const wantBots = roomSetting("sampling.bots", 3);
+        const wantHumans = roomSetting("sampling.humans", 2);
         const bots = userState.allUsers.filter(u => u.puzzle?.isBot === true);
         const humans = userState.allUsers.filter(u => u.puzzle?.isBot === false);
 
@@ -119,8 +122,8 @@ export const Admin = () => {
         const shuffledHumans = [...humans].sort(() => Math.random() - 0.5);
 
         const selected = [
-            ...shuffledBots.slice(0, 3),
-            ...shuffledHumans.slice(0, 2),
+            ...shuffledBots.slice(0, wantBots),
+            ...shuffledHumans.slice(0, wantHumans),
         ].sort(() => Math.random() - 0.5);
 
         const selectedUsernames = selected.map(u => u.username);

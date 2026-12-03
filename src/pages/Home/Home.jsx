@@ -18,6 +18,7 @@ import { Header } from "../../components/Header/Header"; // Header component (no
 import { StatsPanel } from "../../components/StatsPanel/StatsPanel"; // Stats sidebar
 // Static data: feed posts from Excel sheet
 import feedDataRaw from "./FeedData.json";
+import { externalFeed } from "../../content/external.js";
 
 /**
  * Home page: main feed displaying posts from followed accounts and static feed posts
@@ -36,7 +37,7 @@ export const Home = () => {
     // Get current language (e.g., 'es', 'en')
     const lang = i18n.language?.slice(0, 2) || "en";
     // Get entries for current language from FeedData.json
-    const entries = feedDataRaw[lang] || [];
+    const entries = (externalFeed() ?? feedDataRaw)[lang] || [];
 
     // Helper: resolve image URL from Excel cell (can be string or hyperlink object)
     const resolveImageUrl = (imageURL) => {

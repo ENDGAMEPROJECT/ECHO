@@ -271,6 +271,30 @@ Main data is regenerated from the master Excel:
 
 Some fields support multilingual content as an object `{ en, es, fi, sr }`. Components use `getLocalizedContent()` to display the current language with fallback.
 
+## Content Bundles
+
+The app normally runs on the content compiled into it. If a `content/` folder is
+served next to `index.html`, the data in it is used instead — the same build can
+then run a different room without being rebuilt.
+
+It is opt-in by presence: with no such folder, nothing changes. A bundle that is
+missing, partial or malformed is ignored and the app falls back to what it was
+built with. See [`content/README.md`](content/README.md) for the layout, and
+`content/schema.json` for the field-by-field contract.
+
+Settings a room can carry: the escape timer, the moderator credentials, how many
+accounts challenge 1 samples, a video URL per language, and the branding. Each
+falls back to the value this build ships. Text in a bundle can refer to those
+settings — `{{credentials.password}}` — so a hint cannot contradict them.
+
+`config.json`, also beside `index.html`, is read at run time and holds what an
+installation owns rather than what a room is: the xAPI endpoint and key (absent
+means no reporting) and `router` (`history` or `hash`). It is deliberately
+separate, so sharing a room never shares an LRS key.
+
+Builds use a relative base by default, so a build runs from wherever it is
+served. `npm run build:gh-pages` still pins `/ECHO/` for GitHub Pages.
+
 ## State and Persistence
 
 The app uses Context API to coordinate global state:
