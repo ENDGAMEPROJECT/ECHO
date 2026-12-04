@@ -121,14 +121,14 @@ export const PlayerOnboarding = ({ onComplete }) => {
     [selectedLanguage]
   );
 
-  // Number of statements player must select correctly in pre-test
-  // Counts total correct answers in Spanish version, defaults to 2 if none found
-  // Used to validate pre-test quiz submission (player must select exactly this many)
+  /* How many statements the player must tick, and the pre-test insists on
+     exactly this many. Counted from the statements this room actually has — a
+     content bundle can carry a different set — rather than from the built-in
+     Spanish list, which a bundled room does not use. */
   const requiredSelections = useMemo(() => {
-    const spanishStatements = statementsData.es || [];
-    const totalCorrect = spanishStatements.filter((statement) => statement.correct).length;
+    const totalCorrect = statements.filter((statement) => statement.correct).length;
     return totalCorrect > 0 ? totalCorrect : 2;
-  }, []);
+  }, [statements]);
 
   // Pre-test quiz translations with selectedLanguage
   const moderatorFormTitle = t("playerOnboarding.moderatorFormTitle");
