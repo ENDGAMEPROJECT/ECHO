@@ -1,350 +1,171 @@
-# ECHO - Social Media Escape Room
+# ECHO — Social Media Escape Room
 
-ECHO is an educational web application of the escape room type. It simulates a desktop with several internal apps and a social network where the player acts as a content moderator to solve challenges about digital misinformation and artificial intelligence.
+An educational escape room about disinformation and artificial intelligence. The
+player is a content moderator on ECHO, a fictional social network, and has
+twenty minutes to work out which accounts are bots, which posts were written by
+a machine, where AI is being misused, and what the community should be told.
 
-The project is built with React + Vite, uses MirageJS as a simulated in-memory backend, i18next for internationalization, and xAPI to send learning analytics to an optional LRS.
+**[Play it](https://endgameproject.github.io/ECHO/)** · four languages
+(English, Spanish, Finnish, Serbian) · about 25 minutes · built for secondary
+classrooms.
 
-## Game Flow
+There is also an [Escapp version](https://iglue-project.github.io/ECHO/) for
+teams, where the platform owns identity, the clock and puzzle verification.
 
-1. The player completes onboarding with name, age, and language.
-2. The app plays introductory videos available for the selected language.
-3. The player answers a pretest based on the phrases from the final challenge.
-4. A 20-minute escape timer starts.
-5. The player reads messages from the security team and unlocks the ECHO social network.
-6. Within ECHO, logs in with moderator credentials.
-7. Completes the challenges in order and publishes the final Community Note.
-8. When the final challenge is submitted, a localized success or failure outro video is played and the final survey is shown. If the timer expires before completion, the survey is made available without an outro.
+---
 
-Social app credentials:
+## The game
 
-```text
-Username: echo
-Password: MintAI_mod
-```
+1. The player signs in, picks a language, watches the briefing and answers a
+   short pre-test.
+2. A twenty-minute clock starts, and the security team unlocks the ECHO network.
+3. Four challenges, each unlocked by reading its briefing in the Messages app.
+4. The final community note is published, an outro plays, and a survey closes
+   the session.
 
-## Challenges
+| # | Challenge | What the player does |
+|---|-----------|----------------------|
+| 1 | Suspicious accounts | Classify five sampled accounts — three bots, two humans — and say which indicators gave each bot away. |
+| 2 | AI-generated content | Read a case, watch a short explainer, then rebuild the prompt a machine was given, word by word. |
+| 3 | Incorrect uses of AI | Three cases of AI misuse; choose the reply a moderator should send. |
+| 4 | Community note | Select the true statements and publish the note. |
 
-| # | Challenge | Implementation |
-|---|-----------|----------------|
-| 1 | Suspicious Accounts | Classify 5 randomly selected accounts: 3 bots and 2 humans. Bots additionally require identifying mandatory indicators in a quiz. |
-| 2 | AI-Generated Content | Review a case, watch an educational video, and reconstruct an AI-generated phrase word by word. |
-| 3 | Incorrect Uses of AI | Review 3 random cases of problematic AI use and choose the correct community response. |
-| 4 | Community Note | Select the correct statements and publish the final note from the new post button. |
+The desktop around the network holds Messages (briefings), Files, and Hints —
+which are unlocked per challenge and logged, so you can see where a class got
+stuck.
 
+## Run it
 
-## Simulated Desktop
-
-The main screen is a desktop with an app drawer:
-
-| App | Description |
-|-----|-------------|
-| Messages | Shows initial briefing and instructions for each challenge. Opening the app marks messages as read. |
-| ECHO | Social network where you navigate the feed, profiles, and challenges. Locked until the briefing is read. |
-| Files | Simulated file explorer with empty folders and a locked ECHO folder. |
-| Hints | Shows contextual hints per challenge and logs queries via xAPI. Also allows replaying introductory videos. |
-
-## Stack
-
-| Layer | Technology |
-|-------|------------|
-| Frontend | React 18.3.1 + Vite 7 |
-| Routing | React Router 6 |
-| State | Context API + targeted reducers |
-| Simulated Backend | MirageJS |
-| HTTP | Axios |
-| i18n | i18next, react-i18next, i18next-browser-languagedetector |
-| Analytics | xAPI 1.0 over `fetch` |
-| Auxiliary UI | react-hot-toast, react-awesome-reveal, react-icons |
-| Dates | Day.js + custom helpers |
-| Data/Scripts | ExcelJS, dotenv |
-
-## Requirements
-
-- Node.js 20.19 or higher, or Node.js 22.12 or higher.
-- npm 9 or higher.
-
-## Installation
+Node 20.19+ (or 22.12+) and npm 9+.
 
 ```bash
 git clone https://github.com/ENDGAMEPROJECT/ECHO
 cd ECHO
 npm install
-```
-
-For local development:
-
-```bash
 npm run dev
 ```
 
-## Environment Variables
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | Development server |
+| `npm run build` | Production build, relative base — runs from any path |
+| `npm run build:gh-pages` | Build pinned to `/ECHO/` for GitHub Pages |
+| `npm run deploy` | Build and publish to GitHub Pages |
+| `npm run update-i18n` | Rebuild translations and game data from the master Excel |
+| `npm run update-i18n-inverse` | Export the translations back to CSV for review |
 
-Create a `.env` at the root using `example.env` as a base.
+## Changing the content
 
-```env
-VITE_JWT_SECRET="any"
-XLSX_URL="https://docs.google.com/spreadsheets/d/..."
-VITE_XAPI_ENDPOINT="https://your_xapi_endpoint.com/data/xAPI"
-VITE_XAPI_AUTH="your_base64_encoded_key_secret"
+There are two ways, for two different people.
+
+**The translation Sheet** is the source of truth for this repository.
+`npm run update-i18n` downloads it and regenerates the interface strings, the
+accounts and their posts, the feed, the challenge data, the hints and the
+referenced images. Edits made by hand to `src/constants/langs/*.js` survive
+until the next import and then vanish.
+
+**A content bundle** lets someone run a different room on this same build
+without touching the code. If a `content/` folder is served next to
+`index.html`, the data in it is used instead of what was compiled in — the
+rooms a teacher builds in the [authoring
+tool](https://endgameproject.github.io/authoring-tool/) are exactly this.
+
+It is opt-in by presence: with no such folder, nothing changes. A bundle that
+is missing, partial or malformed is ignored and the app falls back to what it
+was built with. See [`content/README.md`](content/README.md) for the layout and
+`content/schema.json` for the field-by-field contract.
+
+A bundle can carry the escape timer, the moderator login, how many accounts
+challenge 1 samples, a video URL per language and the branding. Text in a
+bundle may refer to those settings — `{{credentials.password}}` — so a hint
+cannot contradict the room it belongs to.
+
+## Configuring a deployment
+
+`config.json`, beside `index.html`, is read at run time and holds what an
+installation owns rather than what a room is:
+
+```json
+{
+  "platform": "standalone",
+  "router": "history",
+  "xapi": { "endpoint": "https://your-lrs/data/xAPI", "auth": "Basic …" }
+}
 ```
 
-Relevant variables:
+Leave `xapi` out and the room reports nothing. Anything in this file is
+readable by whoever opens the room, so use a write-only LRS key.
+`router: "hash"` suits a host that cannot rewrite unknown paths to
+`index.html` — Moodle, a plain file server, a USB stick.
 
-| Variable | Usage |
-|----------|-------|
-| `XLSX_URL` | Required for `npm run update-i18n`. It is the URL of the master Excel file. |
-| `VITE_XAPI_ENDPOINT` | Base endpoint of the LRS. The app sends statements to `${endpoint}/statements`. |
-| `VITE_XAPI_AUTH` | Basic Auth credential in base64. Also accepts the `Basic` prefix. |
-| `VITE_BASE_PATH` | Vite base path. The `build:gh-pages` script sets it to `/ECHO/`. |
-| `VITE_JWT_SECRET` | Preserved in `example.env`; the current app does not use real JWT authentication. |
+For local development the same settings can come from `.env` (see
+`example.env`): `VITE_XAPI_ENDPOINT`, `VITE_XAPI_AUTH`, and `XLSX_URL` for the
+Excel import. Vite inlines `VITE_` variables at build time, so a build made
+with them carries them — prefer `config.json` for anything you publish.
 
-If xAPI is not configured, the game continues to work and only logs warnings in development.
+## Deploying
 
-## Commands
+`npm run build` produces a **relative** base, so the result runs from wherever
+it is served: a subdirectory, a USB stick, or a platform that mounts it at a
+path of its own. `npm run build:gh-pages` pins `/ECHO/` for the published site;
+`public/404.html` and `public/_redirects` carry the SPA rewrite rules.
 
-```bash
-# Development server
-npm run dev
+## Learning analytics
 
-# Production build
-npm run build
+The app emits xAPI statements for the events that matter pedagogically: the
+game starting and ending, each challenge started and completed, right and wrong
+answers, profiles visited, hints consulted, and the final survey. Verbs and
+activity ids live in `src/contexts/XAPIProvider.jsx`. Without an endpoint
+configured, nothing is sent and the game plays normally.
 
-# Local preview of the build
-npm run preview
+## How it is built
 
-# Build with /ECHO/ base path for GitHub Pages
-npm run build:gh-pages
-
-# Build and deploy to GitHub Pages
-npm run deploy
-
-# Regenerate translations, challenge data, and assets from Excel
-npm run update-i18n
-
-# Export current translations to CSV
-npm run update-i18n-inverse
-```
-
-`npm run update-i18n` downloads the Excel specified by `XLSX_URL`, updates i18n files and game data, downloads referenced assets, and saves timestamped backups in `tmp/`.
-
-## Structure
+React 18 + Vite, with MirageJS standing in for a backend so the whole room runs
+as a static site. i18next handles the four languages; state is Context plus
+targeted reducers.
 
 ```text
 src/
-  main.jsx                         # React mounting, Router, MirageJS and providers
-  App.jsx                          # Onboarding, session recovery and desktop
-  server.jsx                       # MirageJS server and /api routes
-  i18n.jsx                         # i18next configuration
-  backend/
-    controllers/                   # Mirage handlers for posts, users and comments
-    db/                            # Data by language and official ECHO posts
-    utils/authUtils.jsx            # Simulated auth: ECHO user
-  components/
-    BossNotification/              # Notifications from boss/security team
-    CreatePostForm/                # Create normal posts
-    EditPostForm/                  # Edit posts
-    FilesApp/                      # Simulated file explorer
-    HintsApp/                      # Hints per challenge and intro videos
-    MessagesApp/                   # Instruction messages
-    Navbar/                        # ECHO navigation and challenge locks
-    PlayerOnboarding/              # Initial form, videos and pretest
-    Post/                          # Post card and comments
-    SocialMediaApp/                # Window/login/container of ECHO routes
-    StatsPanel/                    # Progress panel, threat level and timer
-    SurveyModal/                   # Final survey
-    Taskbar/                       # Taskbar available for the simulation
-  constants/langs/                 # Translations es, en, fi, sr
-  contexts/                        # Global state for users, posts, messages, OS, stats and xAPI
-  pages/
-    Admin/                         # Challenge 1
-    AIContent/                     # Challenge 2
-    AIIncorrectUses/               # Challenge 3
-    CommunityNote/                 # Challenge 4 as modal
-    Desktop/                       # Main desktop
-    Home/                          # Main feed
-    NewPost/                       # Post or Community Note launcher
-    PostDetail/                    # Post detail route
-    Profile/                       # Profile and account classification
-  Routes/NavRoutes.jsx             # Internal social network routes
-  services/                        # Axios client for Mirage API
-  utils/                           # Assets, dates, i18n and icons
-scripts/
-  download_from_excel.mjs          # Excel -> i18n, data, challenges, feed, hints and assets
-  js_to_csv.mjs                    # i18n JS -> tmp/i18n_csv/i18n_strings.csv
-public/
-  assets/                          # Logos, videos, user/post/feed images
-  404.html                         # SPA redirect for GitHub Pages
-  _redirects                       # SPA redirect for Netlify-like hosts
+  main.jsx              Boot: content bundle, config, router, providers
+  App.jsx               Onboarding, session recovery, the desktop
+  server.jsx            MirageJS routes and seeding
+  content/              Optional content bundle and deployment config
+  backend/db/           The accounts, posts and ECHO's own posts, per language
+  components/           Desktop apps, the social network UI, onboarding
+  pages/                One per challenge, plus feed, profile and post detail
+  constants/langs/      Interface strings (generated from the Sheet)
+  contexts/             Users, posts, messages, OS, stats, xAPI
+content/
+  schema.json           The content-bundle contract
+  README.md             What a bundle holds and what it cannot change
 ```
 
-## Social App Routes
+Game progress lives in `sessionStorage`, so a reload resumes rather than
+restarts.
 
-These routes live within `SocialMediaApp` and are served under Vite's `basename`:
+## Funding & credits
 
-| Route | Page |
-|-------|------|
-| `/` | Main feed |
-| `/profile/:username` | User profile |
-| `/post-detail/:postId` | Post detail |
-| `/admin` | Challenge 1 |
-| `/ai-content` | Challenge 2, locked until challenge 2 instructions are read |
-| `/ai-incorrect-uses` | Challenge 3, locked until challenge 3 instructions are read |
-| `*` | Internal 404 page |
+<img src="docs/eu-cofunded-readme.png" alt="Co-funded by the European Union" height="60">
 
-Navigation also applies visual locks from `Navbar`: completing a challenge is not enough to enter the next one, the player must read the corresponding message in the Messages app.
+Produced within the **ENDGAME** project — *Escaping New Disinformation through
+Gamified cross-border Media literacy Education* — at
+<https://endgameproject.github.io/>.
 
-## Simulated Backend
-
-MirageJS intercepts calls under `/api` and loads data by language. When changing language, `PostsProvider` reinitializes the server and reloads posts.
-
-### Posts
-
-```text
-GET    /api/posts
-GET    /api/posts/:postId
-GET    /api/posts/user/:username
-POST   /api/posts
-DELETE /api/posts/:postId
-POST   /api/posts/edit/:postId
-POST   /api/posts/like/:postId
-POST   /api/posts/dislike/:postId
-```
-
-### Users
-
-```text
-GET    /api/users
-GET    /api/users/:userId
-POST   /api/users/edit
-POST   /api/users/follow/:followUserId
-POST   /api/users/unfollow/:followUserId
-```
-
-`userId` is resolved as `username` in the current handler.
-
-### Comments
-
-```text
-GET    /api/comments/:postId
-POST   /api/comments/add/:postId
-POST   /api/comments/edit/:postId/:commentId
-POST   /api/comments/delete/:postId/:commentId
-POST   /api/comments/upvote/:postId/:commentId
-POST   /api/comments/downvote/:postId/:commentId
-```
-
-Mock authentication always returns the official `ECHO` user; there is no real JWT login in Mirage.
-
-## Internationalization and Data
-
-Supported languages:
-
-| Code | Language |
-|------|----------|
-| `es` | Spanish |
-| `en` | English |
-| `fi` | Finnish |
-| `sr` | Serbian |
-
-The language is selected during onboarding. i18next can also detect it from `?lang=`, `localStorage` (`i18nextLng`), or the browser.
-
-UI texts are in:
-
-```text
-src/constants/langs/en.js
-src/constants/langs/es.js
-src/constants/langs/fi.js
-src/constants/langs/sr.js
-```
-
-Main data is regenerated from the master Excel:
-
-- UI translations;
-- users and posts for puzzle 1 by language;
-- official ECHO posts;
-- static feed;
-- challenge 2 phrases;
-- challenge 3 cases;
-- final challenge phrases;
-- hints from the Hints app;
-- referenced or embedded images.
-
-Some fields support multilingual content as an object `{ en, es, fi, sr }`. Components use `getLocalizedContent()` to display the current language with fallback.
-
-## Content Bundles
-
-The app normally runs on the content compiled into it. If a `content/` folder is
-served next to `index.html`, the data in it is used instead — the same build can
-then run a different room without being rebuilt.
-
-It is opt-in by presence: with no such folder, nothing changes. A bundle that is
-missing, partial or malformed is ignored and the app falls back to what it was
-built with. See [`content/README.md`](content/README.md) for the layout, and
-`content/schema.json` for the field-by-field contract.
-
-Settings a room can carry: the escape timer, the moderator credentials, how many
-accounts challenge 1 samples, a video URL per language, and the branding. Each
-falls back to the value this build ships. Text in a bundle can refer to those
-settings — `{{credentials.password}}` — so a hint cannot contradict them.
-
-`config.json`, also beside `index.html`, is read at run time and holds what an
-installation owns rather than what a room is: the xAPI endpoint and key (absent
-means no reporting) and `router` (`history` or `hash`). It is deliberately
-separate, so sharing a room never shares an LRS key.
-
-Builds use a relative base by default, so a build runs from wherever it is
-served. `npm run build:gh-pages` still pins `/ECHO/` for GitHub Pages.
-
-## State and Persistence
-
-The app uses Context API to coordinate global state:
-
-| Provider | Responsibility |
-|----------|-----------------|
-| `XAPIProvider` | xAPI actor, statement sending and tracking helpers. |
-| `UserProvider` | List of users loaded from Mirage. |
-| `LoggedInUserProvider` | Official ECHO moderator user. |
-| `PostsProvider` | Posts, likes, comments and reload by language. |
-| `StatsProvider` | Challenge progress, misinformation level and timer. |
-| `OSProvider` | Open apps, active app, minimize/close. |
-| `MessagesProvider` | Messages, read/unread and unlockable instructions. |
-
-Game progress is saved mainly in `sessionStorage`. There is support for session resumption and for resuming onboarding from a checkpoint if the page reloads during the pretest or the second video.
-
-## xAPI
-
-The app emits statements for events like:
-
-- game start and end;
-- session exit/resumption;
-- instruction reading;
-- challenge start and completion;
-- correct and incorrect answers;
-- profile visits;
-- hint consultation;
-- final survey.
-
-Verb and activity constants are in `src/contexts/XAPIProvider.jsx`.
-
-## Deployment
-
-For GitHub Pages:
-
-```bash
-npm run build:gh-pages
-npm run deploy
-```
-
-The build uses `VITE_BASE_PATH=/ECHO/`. `public/404.html` redirects to `/ECHO/` to support SPA routes on GitHub Pages.
-
-For other static hosts, check `VITE_BASE_PATH` and the equivalent SPA rule. `public/_redirects` already includes a rule compatible with Netlify.
-
-## Maintenance Notes
-
-- `tmp/` is used for backups generated by Excel scripts and for the exported CSV.
-- `node_modules/` and `dist/` are local artifacts.
-- `App.test.jsx` is a legacy test and does not reflect the current app.
+Funded by the European Union. Views and opinions expressed are however those of
+the author(s) only and do not necessarily reflect those of the European Union
+or the European Education and Culture Executive Agency (EACEA). Neither the
+European Union nor EACEA can be held responsible for them.
 
 ## License
 
-Project developed within the ENDGAME project framework. Academic and research use.
+[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+(CC BY-NC-SA 4.0) — see [LICENSE](LICENSE).
+
+You may share and adapt this room for non-commercial use, provided you credit
+the ENDGAME project and release anything you build on it under the same terms.
+
+> ECHO — Social Media Escape Room, by the ENDGAME project, licensed under
+> CC BY-NC-SA 4.0.
+
+All accounts, posts and events in the room are fictional. Third-party media
+keeps its own licence; see the credits page an exported room ships with.
