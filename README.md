@@ -156,16 +156,26 @@ the author(s) only and do not necessarily reflect those of the European Union
 or the European Education and Culture Executive Agency (EACEA). Neither the
 European Union nor EACEA can be held responsible for them.
 
-## License
+## Licence
 
-[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-(CC BY-NC-SA 4.0) — see [LICENSE](LICENSE).
+Two licences, because this repository is a program and a set of teaching
+materials in one:
 
-You may share and adapt this room for non-commercial use, provided you credit
-the ENDGAME project and release anything you build on it under the same terms.
+| | Covers | Licence |
+|---|---|---|
+| **Code** | `src/`, `scripts/`, the build config | [EUPL-1.2](LICENSE) — the European Union Public Licence |
+| **Content** | the room's text and translations, and the art and video under `public/` | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
 
-> ECHO — Social Media Escape Room, by the ENDGAME project, licensed under
-> CC BY-NC-SA 4.0.
+**EUPL-1.2** for the code: it is the EU's own licence, OSI-approved, published in
+all 24 official languages with every version equally authentic, and it carries a
+compatibility clause so EUPL code can be combined with GPL, AGPL, MPL, EPL and
+CC BY-SA work.
+
+**CC BY-NC-SA 4.0** for the content: reuse, translate and remix it for teaching,
+with attribution, non-commercially, sharing derivatives under the same terms.
+
+> ECHO — Social Media Escape Room, by the ENDGAME project.
+> Code under EUPL-1.2, content under CC BY-NC-SA 4.0.
 
 All accounts, posts and events in the room are fictional. Third-party media
 keeps its own licence; see the credits page an exported room ships with.
