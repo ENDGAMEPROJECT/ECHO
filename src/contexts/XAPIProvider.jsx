@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
 import { xapiEndpoint, xapiAuth } from "../content/config.js";
+import { roomSetting } from "../content/external.js";
 
 /**
  * XAPIContext - Learning analytics provider for xAPI statements
@@ -22,8 +23,12 @@ const XAPI_AUTH_HEADER = () => getBasicAuthHeader(xapiAuth());
 
 // Base IRIs for ENDGAME project
 const ENDGAME_BASE = "https://endgameproject.github.io/xapi";
+const DEFAULT_ACTIVITY_ID_BASE = `${ENDGAME_BASE}/escape-rooms/echo`;
 const RWTH_VERBS = "https://xapi.elearn.rwth-aachen.de/definitions/ide/verbs";
 const RWTH_ACTIVITIES = "https://xapi.elearn.rwth-aachen.de/definitions/seriousGames/activities";
+
+export const gameBase = () =>
+  String(roomSetting("xapi.activityIdBase", DEFAULT_ACTIVITY_ID_BASE)).replace(/\/+$/, "");
 
 // Common xAPI verbs
 export const XAPI_VERBS = {
@@ -120,77 +125,97 @@ export const XAPI_ACTIVITY_TYPES = {
   PUZZLE: "http://adlnet.gov/expapi/activities/assessment",
 };
 
-// ENDGAME ECHO escape room activities
+// ENDGAME ECHO escape room activities (resolved at use time so bundle settings apply)
 export const ECHO_ACTIVITIES = {
-  GAME: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo`,
-    definition: {
-      name: { en: "ECHO" },
-      type: XAPI_ACTIVITY_TYPES.GAME,
-    },
+  get GAME() {
+    return {
+      id: gameBase(),
+      definition: {
+        name: { en: "ECHO" },
+        type: XAPI_ACTIVITY_TYPES.GAME,
+      },
+    };
   },
-  SOCIAL_APP: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/social-media-app`,
-    definition: {
-      name: { en: "ECHO Social Media App" },
-      type: XAPI_ACTIVITY_TYPES.GAME,
-    },
+  get SOCIAL_APP() {
+    return {
+      id: `${gameBase()}/social-media-app`,
+      definition: {
+        name: { en: "ECHO Social Media App" },
+        type: XAPI_ACTIVITY_TYPES.GAME,
+      },
+    };
   },
-  PROFILE: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/profile`,
-    definition: {
-      name: { en: "ECHO Profile" },
-      type: "http://adlnet.gov/expapi/activities/profile",
-    },
+  get PROFILE() {
+    return {
+      id: `${gameBase()}/profile`,
+      definition: {
+        name: { en: "ECHO Profile" },
+        type: "http://adlnet.gov/expapi/activities/profile",
+      },
+    };
   },
-  INTRO: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/intro`,
-    definition: {
-      name: { en: "Intro" },
-      type: XAPI_ACTIVITY_TYPES.LEVEL,
-    },
+  get INTRO() {
+    return {
+      id: `${gameBase()}/intro`,
+      definition: {
+        name: { en: "Intro" },
+        type: XAPI_ACTIVITY_TYPES.LEVEL,
+      },
+    };
   },
-  PUZZLE_1: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/puzzle-1`,
-    definition: {
-      name: { en: "Puzzle 1 - Bot Detection" },
-      type: XAPI_ACTIVITY_TYPES.PUZZLE,
-    },
+  get PUZZLE_1() {
+    return {
+      id: `${gameBase()}/puzzle-1`,
+      definition: {
+        name: { en: "Puzzle 1 - Bot Detection" },
+        type: XAPI_ACTIVITY_TYPES.PUZZLE,
+      },
+    };
   },
-  PUZZLE_2: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/puzzle-2`,
-    definition: {
-      name: { en: "Puzzle 2 - AI Content" },
-      type: XAPI_ACTIVITY_TYPES.PUZZLE,
-    },
+  get PUZZLE_2() {
+    return {
+      id: `${gameBase()}/puzzle-2`,
+      definition: {
+        name: { en: "Puzzle 2 - AI Content" },
+        type: XAPI_ACTIVITY_TYPES.PUZZLE,
+      },
+    };
   },
-  PUZZLE_3: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/puzzle-3`,
-    definition: {
-      name: { en: "Puzzle 3 - AI Incorrect Uses" },
-      type: XAPI_ACTIVITY_TYPES.PUZZLE,
-    },
+  get PUZZLE_3() {
+    return {
+      id: `${gameBase()}/puzzle-3`,
+      definition: {
+        name: { en: "Puzzle 3 - AI Incorrect Uses" },
+        type: XAPI_ACTIVITY_TYPES.PUZZLE,
+      },
+    };
   },
-  FINAL: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/final`,
-    definition: {
-      name: { en: "Puzzle 4 - Community Note" },
-      type: XAPI_ACTIVITY_TYPES.PUZZLE,
-    },
+  get FINAL() {
+    return {
+      id: `${gameBase()}/final`,
+      definition: {
+        name: { en: "Puzzle 4 - Community Note" },
+        type: XAPI_ACTIVITY_TYPES.PUZZLE,
+      },
+    };
   },
-  FILES_APP: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/files-app`,
-    definition: {
-      name: { en: "ECHO File Explorer" },
-      type: XAPI_ACTIVITY_TYPES.GAME,
-    },
+  get FILES_APP() {
+    return {
+      id: `${gameBase()}/files-app`,
+      definition: {
+        name: { en: "ECHO File Explorer" },
+        type: XAPI_ACTIVITY_TYPES.GAME,
+      },
+    };
   },
-  SURVEY: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/survey`,
-    definition: {
-      name: { en: "ECHO Post-Game Survey" },
-      type: "http://adlnet.gov/expapi/activities/survey",
-    },
+  get SURVEY() {
+    return {
+      id: `${gameBase()}/survey`,
+      definition: {
+        name: { en: "ECHO Post-Game Survey" },
+        type: "http://adlnet.gov/expapi/activities/survey",
+      },
+    };
   },
 };
 

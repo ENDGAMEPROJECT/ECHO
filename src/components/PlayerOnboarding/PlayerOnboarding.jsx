@@ -722,7 +722,10 @@ export const PlayerOnboarding = ({ onComplete }) => {
                         key={code}
                         type="button"
                         className={`language-option ${selectedLanguage === code ? "selected" : ""}`}
-                        onClick={() => setSelectedLanguage(code)}
+                        onClick={() => {
+                          setSelectedLanguage(code);
+                          localStorage.setItem("echo:playerLanguage", code);
+                        }}
                       >
                         {flag && <img src={flag} alt={alt} className="language-flag" />}
                         <span className="language-name">{name}</span>

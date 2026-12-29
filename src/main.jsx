@@ -50,15 +50,20 @@ await Promise.all([initConfig(), initExternalContent()]);
 applyExternalLocales();
 
 // Call make Server with initial language
-let initialLanguage = localStorage.getItem('i18nextLng') || 'en';
-// Normalizar el idioma a solo las primeras 2 letras (por si viene como 'en-US')
-initialLanguage = initialLanguage.split('-')[0].toLowerCase();
-// A bundle declares its own languages; fall back to its default if the stored
-// one is not among them.
+const urlLang = new URLSearchParams(window.location.search).get('lang');
+const playerLang = localStorage.getItem('echo:playerLanguage');
 const room = externalRoom();
-if (room && !(room.languages ?? []).includes(initialLanguage)) {
-  initialLanguage = room.defaultLanguage ?? room.languages[0];
-  i18n.changeLanguage(initialLanguage);
+let initialLanguage;
+if (room) {
+  const candidate = urlLang || playerLang || room.defaultLanguage || room.languages[0];
+  initialLanguage = candidate.split('-')[0].toLowerCase();
+  if (!(room.languages ?? []).includes(initialLanguage)) {
+    initialLanguage = (room.defaultLanguage ?? room.languages[0]).split('-')[0].toLowerCase();
+  }
+  await i18n.changeLanguage(initialLanguage);
+} else {
+  // Normalizar el idioma a solo las primeras 2 letras (por si viene como 'en-US')
+  initialLanguage = (localStorage.getItem('i18nextLng') || 'en').split('-')[0].toLowerCase();
 }
 console.log('🌐 Idioma inicial detectado:', initialLanguage);
 makeServer({ language: initialLanguage });
