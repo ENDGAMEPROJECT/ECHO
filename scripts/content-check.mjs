@@ -56,7 +56,7 @@ for (const lang of LANGS) {
   });
 }
 
-/* ---- 2. No hint names how many statements to pick ----
+/* ---- 2. Nothing names how many statements to pick ----
    CommunityNote.jsx counts the statements marked correct and tells the player
    the number itself, so a hint that repeats it is a copy that can disagree —
    and a room with its own statements (a content bundle) changes the count
@@ -70,6 +70,21 @@ const COUNT_WORDS = {
 /* The word for the thing being counted, so "two minutes" elsewhere in a hint
    is not mistaken for a count of statements. */
 const STATEMENT_WORDS = /(statement|afirmaci|väit|tvrdnj)/i;
+
+/* The same mistake, one screen earlier: the Moderator Form is told how many
+   statements to ask for (`count` is passed to t()), but the text used to spell
+   "five" out, so a teacher who changed the list got a form asking for a number
+   nobody could satisfy. */
+for (const lang of LANGS) {
+  const required = (statements[lang] ?? []).filter((s) => s.correct).length;
+  const text = String(dictionaries[lang]?.playerOnboarding?.moderatorFormDescription ?? '');
+  const words = COUNT_WORDS[lang].join('|');
+  const named = text.match(new RegExp(`\\b(\\d+|${words})\\b`, 'i'));
+  if (named && !text.includes('{{count}}')) {
+    fail(`${lang}: the Moderator Form says "${named[1]}" where the room counts the statements itself `
+      + `(${required} are marked correct) — use {{count}}, which the form already passes in`);
+  }
+}
 
 for (const lang of LANGS) {
   const correct = (statements[lang] ?? []).filter((s) => s.correct).length;
