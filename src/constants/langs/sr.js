@@ -335,7 +335,8 @@ export const sr = {
       "4": "Izazov 4: Beleška zajednice"
     },
     "back": "Nazad",
-    "rewatchIntro": "Ponovo pogledajte uvodni video"
+    "rewatchIntro": "Ponovo pogledajte uvodni video",
+    "noHints": "Nema saveta za ovaj izazov."
   },
   "filesApp": {
     "title": "Istraživač datoteka",
