@@ -213,7 +213,7 @@ export const Admin = () => {
     // Navigate to user profile with game state marker
     const handleProfileClick = (username) => {
         sessionStorage.setItem('fromAdmin', 'true');
-        navigate(`/profile/${username}`);
+        navigate(`/profile/${encodeURIComponent(username)}`);
     };
 
     const allUsersCorrectlyClassified =

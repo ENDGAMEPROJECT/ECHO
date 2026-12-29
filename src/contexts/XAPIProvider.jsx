@@ -494,7 +494,7 @@ export const XAPIProvider = ({ children }) => {
     return sendStatement(
       XAPI_VERBS.ANSWERED,
       {
-        id: `${ENDGAME_BASE}/activities/puzzle/1/quiz/${username}`,
+        id: `${ENDGAME_BASE}/activities/puzzle/1/quiz/${encodeURIComponent(username)}`,
         definition: {
           name: { "en-US": `Bot Indicators Quiz: ${username}` },
           type: "http://adlnet.gov/expapi/activities/assessment",

@@ -225,14 +225,14 @@ export const CommunityNote = ({ setIsCreateNewPostClicked, className = "modal-co
     // Close modal if applicable
     setIsCreateNewPostClicked && setIsCreateNewPostClicked(false);
     // Navigate to profile to see the new conclusion post
-    navigate(`/profile/${loggedInUserState?.username || "Katherine"}`);
+    navigate(`/profile/${encodeURIComponent(loggedInUserState?.username || "Katherine")}`);
   };
 
   return (
     <form className={`new-post-container conclusion-challenge-form ${className}`} onSubmit={(e) => e.preventDefault()}>
       {/* User avatar: clickable to navigate to profile */}
       <div
-        onClick={() => navigate(`/profile/${loggedInUserState?.username}`)}
+        onClick={() => navigate(`/profile/${encodeURIComponent(loggedInUserState?.username)}`)}
         className="img-container"
       >
         <img

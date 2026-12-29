@@ -124,7 +124,7 @@ export const Profile = () => {
     sendStatement(
       XAPI_VERBS.LOOKED_AT,
       {
-        id: `${ECHO_ACTIVITIES.PROFILE.id}/${username}`,
+        id: `${ECHO_ACTIVITIES.PROFILE.id}/${encodeURIComponent(username)}`,
         definition: {
           name: { en: `Account: ${username}` },
           type: "http://adlnet.gov/expapi/activities/profile",
@@ -205,7 +205,7 @@ export const Profile = () => {
     sendStatement(
       XAPI_VERBS.ATTEMPTED,
       {
-        id: `${ECHO_ACTIVITIES.PUZZLE_1.id}/account/${currentUser?.username}`,
+        id: `${ECHO_ACTIVITIES.PUZZLE_1.id}/account/${encodeURIComponent(currentUser?.username)}`,
         definition: {
           name: { en: `Account Classification: ${currentUser?.username}` },
           type: "http://adlnet.gov/expapi/activities/cmi.interaction",
