@@ -39,7 +39,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
   const { i18n, t } = useTranslation();
 
   // xAPI context - initializeActor creates player profile for tracking, sendStatement logs interactions
-  const { initializeActor, sendStatement } = useXAPI();
+  const { initializeActor, sendStatement, isConfigured } = useXAPI();
   // Stats context - startEscapeTimer begins the game countdown timer after onboarding
   const { startEscapeTimer } = useStats();
 
@@ -690,7 +690,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
                       className={`language-option ${selectedLanguage === "es" ? "selected" : ""}`}
                       onClick={() => setSelectedLanguage("es")}
                     >
-                      <img src="https://flagcdn.com/w80/es.png" alt="ES" className="language-flag" />
+                      <img src={assetPath("/assets/flags/es.png")} alt="ES" className="language-flag" />
                       <span className="language-name">Español</span>
                     </button>}
 
@@ -701,7 +701,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
                       className={`language-option ${selectedLanguage === "en" ? "selected" : ""}`}
                       onClick={() => setSelectedLanguage("en")}
                     >
-                      <img src="https://flagcdn.com/w80/gb.png" alt="GB" className="language-flag" />
+                      <img src={assetPath("/assets/flags/gb.png")} alt="GB" className="language-flag" />
                       <span className="language-name">English</span>
                     </button>}
 
@@ -712,7 +712,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
                       className={`language-option ${selectedLanguage === "fi" ? "selected" : ""}`}
                       onClick={() => setSelectedLanguage("fi")}
                     >
-                      <img src="https://flagcdn.com/w80/fi.png" alt="FI" className="language-flag" />
+                      <img src={assetPath("/assets/flags/fi.png")} alt="FI" className="language-flag" />
                       <span className="language-name">Suomi</span>
                     </button>}
 
@@ -723,11 +723,19 @@ export const PlayerOnboarding = ({ onComplete }) => {
                       className={`language-option ${selectedLanguage === "sr" ? "selected" : ""}`}
                       onClick={() => setSelectedLanguage("sr")}
                     >
-                      <img src="https://flagcdn.com/w80/rs.png" alt="RS" className="language-flag" />
+                      <img src={assetPath("/assets/flags/rs.png")} alt="RS" className="language-flag" />
                       <span className="language-name">Српски</span>
                     </button>}
                   </div>
                 </div>)}
+
+              {/* What leaves the browser, said before anything does — and only
+                  when something actually does: with no analytics server
+                  configured the room reports nothing, and a notice promising
+                  otherwise would be its own kind of wrong. */}
+              {isConfigured && (
+                <p className="onboarding-privacy">{tx("playerOnboarding.privacyNote")}</p>
+              )}
 
               {/* Submit button to proceed to next step */}
               <button type="submit" className="onboarding-submit">

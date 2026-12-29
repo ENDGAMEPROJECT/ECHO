@@ -620,3 +620,13 @@
   letter-spacing: 0.5px;
   white-space: nowrap;
 }
+/* The data-protection line, under the form and above the button: what leaves
+   the browser, said while the player can still decide not to start. Quiet
+   enough not to compete with the room, legible enough to be read. */
+.onboarding-privacy {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  opacity: 0.72;
+  max-width: 34rem;
+}
