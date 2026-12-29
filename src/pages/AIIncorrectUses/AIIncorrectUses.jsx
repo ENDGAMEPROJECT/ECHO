@@ -10,7 +10,7 @@ import { useStats } from "../../contexts/StatsProvider.jsx";
 import { useMessages } from "../../contexts/MessagesProvider.jsx";
 import { useXAPI, XAPI_VERBS, ECHO_ACTIVITIES } from "../../contexts/XAPIProvider.jsx";
 import challengeData from "./AIIncorrectUses.json";
-import { externalChallenge3 } from "../../content/external.js";
+import { externalChallenge3, roomSetting } from "../../content/external.js";
 import { assetPath } from "../../utils/assetPath";
 
 // Fisher-Yates shuffle algorithm
@@ -36,16 +36,16 @@ const parseAiOk = (value) => {
     return null;
 };
 
-// Pick 3 cases: guarantee at least 1 with aiOk=true and 1 with aiOk=false, plus 1 random. Fallback to random 3
-const pickThreeCasesWithAiConstraint = (allCases) => {
-    if (allCases.length <= 3) return allCases;
+// Pick `count` cases: guarantee at least 1 with aiOk=true and 1 with aiOk=false, the rest random. Fallback to all random
+const pickCasesWithAiConstraint = (allCases, count) => {
+    if (allCases.length <= count) return allCases;
 
     const yesCases = allCases.filter((item) => parseAiOk(item.aiOk) === true);
     const noCases = allCases.filter((item) => parseAiOk(item.aiOk) === false);
 
-    // Cannot meet constraint → pick 3 random cases
-    if (yesCases.length === 0 || noCases.length === 0) {
-        return shuffleArray(allCases).slice(0, 3);
+    // Cannot meet constraint → pick random cases
+    if (count < 2 || yesCases.length === 0 || noCases.length === 0) {
+        return shuffleArray(allCases).slice(0, count);
     }
 
     const firstYes = shuffleArray(yesCases)[0];
@@ -55,10 +55,9 @@ const pickThreeCasesWithAiConstraint = (allCases) => {
     const remainingPool = allCases.filter(
         (item) => !baseSelection.some((selected) => selected.id === item.id)
     );
-    const third = shuffleArray(remainingPool)[0];
+    const others = shuffleArray(remainingPool).slice(0, count - baseSelection.length);
 
-    if (!third) return shuffleArray(baseSelection);
-    return shuffleArray([...baseSelection, third]);
+    return shuffleArray([...baseSelection, ...others]);
 };
 
 // Safe JSON.parse for sessionStorage array data, returns [] on parse error
@@ -112,11 +111,12 @@ export const AIIncorrectUses = () => {
     });
     const [showCompletionModal, setShowCompletionModal] = useState(false);
     // Dedup flag: prevents xAPI statements from firing multiple times
-    // 3 random cases (selected once per language, persisted by ID)
+    // Random cases, as many as the room asks for (selected once per language, persisted by ID)
     const challengeCases = useMemo(() => {
         const source = externalChallenge3() ?? challengeData;
         const allCases = source[currentLang] || source.en || Object.values(source)[0] || [];
-        if (allCases.length <= 3) return allCases;
+        const wantCases = roomSetting("sampling.cases", 3);
+        if (allCases.length <= wantCases) return allCases;
 
         const selectionKey = `ai-incorrect:caseSelection:${currentLang}`;
         const casesById = new Map(allCases.map((item) => [item.id, item]));
@@ -126,12 +126,12 @@ export const AIIncorrectUses = () => {
             .filter(Boolean);
 
         // Restore previously selected cases
-        if (restoredCases.length === 3) {
+        if (restoredCases.length === wantCases) {
             return restoredCases;
         }
 
-        // First visit: pick 3 new cases
-        const picked = pickThreeCasesWithAiConstraint(allCases);
+        // First visit: pick new cases
+        const picked = pickCasesWithAiConstraint(allCases, wantCases);
         sessionStorage.setItem(selectionKey, JSON.stringify(picked.map((c) => c.id)));
         return picked;
     }, [currentLang]);
