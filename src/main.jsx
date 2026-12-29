@@ -4,7 +4,7 @@ import { dismissBootScreen } from "./boot.js";
 import "./index.css";
 import App from "./App.jsx";
 import { makeServer } from "./server.jsx";
-import { initExternalContent, externalRoom } from "./content/external.js";
+import { initExternalContent, externalRoom, roomTitle } from "./content/external.js";
 import { initConfig, routerMode } from "./content/config.js";
 import { BrowserRouter, HashRouter } from "react-router-dom";
 import { PostsProvider } from "./contexts/PostsProvider.jsx";
@@ -66,6 +66,13 @@ if (room) {
   initialLanguage = (localStorage.getItem('i18nextLng') || 'en').split('-')[0].toLowerCase();
 }
 console.log('🌐 Idioma inicial detectado:', initialLanguage);
+const syncDocumentTitle = (lng) => {
+  const lang = (lng || initialLanguage || 'en').split('-')[0].toLowerCase();
+  const title = roomTitle(lang);
+  if (title) document.title = title;
+};
+syncDocumentTitle(initialLanguage);
+i18n.on('languageChanged', syncDocumentTitle);
 makeServer({ language: initialLanguage });
 
 /* Hash routing for hosts that cannot rewrite unknown paths to index.html —

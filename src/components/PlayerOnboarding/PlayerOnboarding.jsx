@@ -1,5 +1,5 @@
 import "./PlayerOnboarding.css";
-import { roomVideo } from "../../content/external.js";
+import { roomSetting, roomTitle, roomVideo } from "../../content/external.js";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 // xAPI tracker context for learning analytics - tracks player interactions
@@ -171,7 +171,12 @@ export const PlayerOnboarding = ({ onComplete }) => {
   // Submit button text for pre-test form
   const moderatorFormSubmit = t("playerOnboarding.moderatorFormSubmit", { lng: selectedLanguage });
   // App name for header (ECHO, L'Échos, etc. depending on language)
-  const appName = t("header.appName", { lng: selectedLanguage });
+  const appName = roomSetting("branding.appName", t("header.appName", { lng: selectedLanguage }));
+
+  useEffect(() => {
+    const title = roomTitle(selectedLanguage);
+    if (title) document.title = title;
+  }, [selectedLanguage]);
 
   /**
    * Builds absolute path to intro video file
