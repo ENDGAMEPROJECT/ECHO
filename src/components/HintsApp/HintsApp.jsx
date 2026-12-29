@@ -321,13 +321,13 @@ export const HintsApp = () => {
                       className="hints-context-btn"
                       onClick={() => {
                         // Track the hint request for learning analytics
-                        trackHintAsked(currentPuzzleId, idx, hint.context);
+                        trackHintAsked(currentPuzzleId, idx, withRoomVariables(hint.context));
                         // Show the selected hint
                         setSelectedContext(idx);
                       }}
                     >
                       <FaLightbulb className="hints-context-icon" />
-                      <span>{hint.context}</span>
+                      <span>{withRoomVariables(hint.context)}</span>
                     </button>
                   </li>
                 ))}
