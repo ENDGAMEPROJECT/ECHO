@@ -36,10 +36,10 @@ let _cachedName = "";
 let _cachedAge = "";
 
 const BUILTIN_LANGUAGES = [
-  { code: "es", name: "Español", flag: "https://flagcdn.com/w80/es.png", alt: "ES" },
-  { code: "en", name: "English", flag: "https://flagcdn.com/w80/gb.png", alt: "GB" },
-  { code: "fi", name: "Suomi", flag: "https://flagcdn.com/w80/fi.png", alt: "FI" },
-  { code: "sr", name: "Српски", flag: "https://flagcdn.com/w80/rs.png", alt: "RS" },
+  { code: "es", name: "Español", flag: "/assets/flags/es.png", alt: "ES" },
+  { code: "en", name: "English", flag: "/assets/flags/gb.png", alt: "GB" },
+  { code: "fi", name: "Suomi", flag: "/assets/flags/fi.png", alt: "FI" },
+  { code: "sr", name: "Српски", flag: "/assets/flags/rs.png", alt: "RS" },
 ];
 const BUILTIN_VIDEO_LANGS = ["es", "en", "fi", "sr"];
 
@@ -58,7 +58,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
   const { i18n, t } = useTranslation();
 
   // xAPI context - initializeActor creates player profile for tracking, sendStatement logs interactions
-  const { initializeActor, sendStatement } = useXAPI();
+  const { initializeActor, sendStatement, isConfigured } = useXAPI();
   // Stats context - startEscapeTimer begins the game countdown timer after onboarding
   const { startEscapeTimer } = useStats();
 
@@ -732,12 +732,20 @@ export const PlayerOnboarding = ({ onComplete }) => {
                           localStorage.setItem("echo:playerLanguage", code);
                         }}
                       >
-                        {flag && <img src={flag} alt={alt} className="language-flag" />}
+                        {flag && <img src={assetPath(flag)} alt={alt} className="language-flag" />}
                         <span className="language-name">{name}</span>
                       </button>
                     ))}
                   </div>
                 </div>)}
+
+              {/* What leaves the browser, said before anything does — and only
+                  when something actually does: with no analytics server
+                  configured the room reports nothing, and a notice promising
+                  otherwise would be its own kind of wrong. */}
+              {isConfigured && (
+                <p className="onboarding-privacy">{tx("playerOnboarding.privacyNote")}</p>
+              )}
 
               {/* Submit button to proceed to next step */}
               <button type="submit" className="onboarding-submit">

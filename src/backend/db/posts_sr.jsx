@@ -15,7 +15,7 @@ export const postsSR = [
     firstName: "Slovenski medvedi",
     lastName: "",
     avatarURL: "/assets/users/Slavic_Bears.png",
-    createdAt: new Date("December 02 2026 19:01:49"),
+    createdAt: new Date("December 28 2026 19:01:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 1
@@ -31,7 +31,7 @@ export const postsSR = [
     firstName: "Slovenski medvedi",
     lastName: "",
     avatarURL: "/assets/users/Slavic_Bears.png",
-    createdAt: new Date("December 02 2026 19:51:49"),
+    createdAt: new Date("December 28 2026 19:51:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 3
@@ -47,7 +47,7 @@ export const postsSR = [
     firstName: "Slovenski medvedi",
     lastName: "",
     avatarURL: "/assets/users/Slavic_Bears.png",
-    createdAt: new Date("December 01 2026 23:38:49"),
+    createdAt: new Date("December 27 2026 23:38:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 1
@@ -63,7 +63,7 @@ export const postsSR = [
     firstName: "RHMZ Republički hidrometeorološki zavod Srbije",
     lastName: "",
     avatarURL: "/assets/users/rhmz.jpg",
-    createdAt: new Date("December 02 2026 09:51:49"),
+    createdAt: new Date("December 28 2026 09:51:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 132
@@ -79,7 +79,7 @@ export const postsSR = [
     firstName: "RHMZ Republički hidrometeorološki zavod Srbije",
     lastName: "",
     avatarURL: "/assets/users/rhmz.jpg",
-    createdAt: new Date("December 02 2026 12:12:49"),
+    createdAt: new Date("December 28 2026 12:12:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 79
@@ -95,7 +95,7 @@ export const postsSR = [
     firstName: "RHMZ Republički hidrometeorološki zavod Srbije",
     lastName: "",
     avatarURL: "/assets/users/rhmz.jpg",
-    createdAt: new Date("December 02 2026 12:50:49"),
+    createdAt: new Date("December 28 2026 12:50:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 55
@@ -111,7 +111,7 @@ export const postsSR = [
     firstName: "RHMZ Republički hidrometeorološki zavod Srbije",
     lastName: "",
     avatarURL: "/assets/users/rhmz.jpg",
-    createdAt: new Date("December 02 2026 14:35:49"),
+    createdAt: new Date("December 28 2026 14:35:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 24
@@ -127,7 +127,7 @@ export const postsSR = [
     firstName: "RHMZ Republički hidrometeorološki zavod Srbije",
     lastName: "",
     avatarURL: "/assets/users/rhmz.jpg",
-    createdAt: new Date("December 02 2026 16:11:49"),
+    createdAt: new Date("December 28 2026 16:11:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 65
@@ -143,7 +143,7 @@ export const postsSR = [
     firstName: "Agencija za zastitu zivotne sredine",
     lastName: "",
     avatarURL: "/assets/users/sepa.png",
-    createdAt: new Date("December 02 2026 08:24:49"),
+    createdAt: new Date("December 28 2026 08:24:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 4
@@ -159,7 +159,7 @@ export const postsSR = [
     firstName: "Agencija za zastitu zivotne sredine",
     lastName: "",
     avatarURL: "/assets/users/sepa.png",
-    createdAt: new Date("December 02 2026 08:52:49"),
+    createdAt: new Date("December 28 2026 08:52:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 11
@@ -175,7 +175,7 @@ export const postsSR = [
     firstName: "Agencija za zastitu zivotne sredine",
     lastName: "",
     avatarURL: "/assets/users/sepa.png",
-    createdAt: new Date("December 02 2026 12:38:49"),
+    createdAt: new Date("December 28 2026 12:38:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 3
@@ -191,7 +191,7 @@ export const postsSR = [
     firstName: "Agencija za zastitu zivotne sredine",
     lastName: "",
     avatarURL: "/assets/users/sepa.png",
-    createdAt: new Date("December 02 2026 13:49:49"),
+    createdAt: new Date("December 28 2026 13:49:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 3
@@ -207,7 +207,7 @@ export const postsSR = [
     firstName: "Agencija za zastitu zivotne sredine",
     lastName: "",
     avatarURL: "/assets/users/sepa.png",
-    createdAt: new Date("December 02 2026 18:11:49"),
+    createdAt: new Date("December 28 2026 18:11:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 1
@@ -223,7 +223,7 @@ export const postsSR = [
     firstName: "Borba za istinu",
     lastName: "",
     avatarURL: "/assets/users/Coat_of_arms_of_Serbia_small_B-W.png",
-    createdAt: new Date("December 02 2026 19:02:49"),
+    createdAt: new Date("December 28 2026 19:02:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: "3k"
@@ -240,7 +240,7 @@ export const postsSR = [
           upvotedBy: [],
           downvotedBy: []
         },
-        createdAt: new Date("December 03 2026 07:12:54"),
+        createdAt: new Date("December 29 2026 10:35:16"),
         updatedAt: "formatDate()"
       }
     ]
@@ -254,7 +254,7 @@ export const postsSR = [
     firstName: "Borba za istinu",
     lastName: "",
     avatarURL: "/assets/users/Coat_of_arms_of_Serbia_small_B-W.png",
-    createdAt: new Date("December 02 2026 04:10:49"),
+    createdAt: new Date("December 28 2026 04:10:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: "2k"
@@ -271,7 +271,7 @@ export const postsSR = [
           upvotedBy: [],
           downvotedBy: []
         },
-        createdAt: new Date("December 03 2026 07:12:54"),
+        createdAt: new Date("December 29 2026 10:35:17"),
         updatedAt: "formatDate()"
       }
     ]
@@ -285,7 +285,7 @@ export const postsSR = [
     firstName: "Borba za istinu",
     lastName: "",
     avatarURL: "/assets/users/Coat_of_arms_of_Serbia_small_B-W.png",
-    createdAt: new Date("December 02 2026 08:39:49"),
+    createdAt: new Date("December 28 2026 08:39:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: "4k"
@@ -302,7 +302,7 @@ export const postsSR = [
           upvotedBy: [],
           downvotedBy: []
         },
-        createdAt: new Date("December 03 2026 07:12:54"),
+        createdAt: new Date("December 29 2026 10:35:19"),
         updatedAt: "formatDate()"
       }
     ]
@@ -316,7 +316,7 @@ export const postsSR = [
     firstName: "Borba za istinu",
     lastName: "",
     avatarURL: "/assets/users/Coat_of_arms_of_Serbia_small_B-W.png",
-    createdAt: new Date("December 02 2026 20:22:49"),
+    createdAt: new Date("December 28 2026 20:22:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: "5k"
@@ -332,7 +332,7 @@ export const postsSR = [
     firstName: "Borba za istinu",
     lastName: "",
     avatarURL: "/assets/users/Coat_of_arms_of_Serbia_small_B-W.png",
-    createdAt: new Date("December 02 2026 18:24:49"),
+    createdAt: new Date("December 28 2026 18:24:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: "6k"
@@ -348,7 +348,7 @@ export const postsSR = [
     firstName: "Sektor za vanredne situacije MUP-a Republike Srbije",
     lastName: "",
     avatarURL: "/assets/users/svsmup.jpeg",
-    createdAt: new Date("December 02 2026 08:24:49"),
+    createdAt: new Date("December 28 2026 08:24:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 1
@@ -364,7 +364,7 @@ export const postsSR = [
     firstName: "Sektor za vanredne situacije MUP-a Republike Srbije",
     lastName: "",
     avatarURL: "/assets/users/svsmup.jpeg",
-    createdAt: new Date("December 02 2026 10:13:49"),
+    createdAt: new Date("December 28 2026 10:13:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 1
@@ -380,7 +380,7 @@ export const postsSR = [
     firstName: "Sektor za vanredne situacije MUP-a Republike Srbije",
     lastName: "",
     avatarURL: "/assets/users/svsmup.jpeg",
-    createdAt: new Date("December 02 2026 12:53:49"),
+    createdAt: new Date("December 28 2026 12:53:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 1
@@ -396,7 +396,7 @@ export const postsSR = [
     firstName: "Sektor za vanredne situacije MUP-a Republike Srbije",
     lastName: "",
     avatarURL: "/assets/users/svsmup.jpeg",
-    createdAt: new Date("December 02 2026 19:40:49"),
+    createdAt: new Date("December 28 2026 19:40:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 1
@@ -412,7 +412,7 @@ export const postsSR = [
     firstName: "Luka Pavlović",
     lastName: "",
     avatarURL: "/assets/users/sr_boy2.png",
-    createdAt: new Date("December 02 2026 19:50:49"),
+    createdAt: new Date("December 28 2026 19:50:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 33
@@ -428,7 +428,7 @@ export const postsSR = [
     firstName: "Luka Pavlović",
     lastName: "",
     avatarURL: "/assets/users/sr_boy2.png",
-    createdAt: new Date("December 01 2026 22:53:49"),
+    createdAt: new Date("December 27 2026 22:53:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 5
@@ -444,7 +444,7 @@ export const postsSR = [
     firstName: "Luka Pavlović",
     lastName: "",
     avatarURL: "/assets/users/sr_boy2.png",
-    createdAt: new Date("December 02 2026 04:50:49"),
+    createdAt: new Date("December 28 2026 04:50:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 88
@@ -460,7 +460,7 @@ export const postsSR = [
     firstName: "Luka Pavlović",
     lastName: "",
     avatarURL: "/assets/users/sr_boy2.png",
-    createdAt: new Date("December 01 2026 22:51:49"),
+    createdAt: new Date("December 27 2026 22:51:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 44
@@ -476,7 +476,7 @@ export const postsSR = [
     firstName: "Luka Pavlović",
     lastName: "",
     avatarURL: "/assets/users/sr_boy2.png",
-    createdAt: new Date("December 01 2026 22:58:49"),
+    createdAt: new Date("December 27 2026 22:58:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 33
@@ -492,7 +492,7 @@ export const postsSR = [
     firstName: "Nikola Ilić",
     lastName: "",
     avatarURL: "/assets/users/sr_boy.png",
-    createdAt: new Date("December 02 2026 07:51:49"),
+    createdAt: new Date("December 28 2026 07:51:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 44
@@ -508,7 +508,7 @@ export const postsSR = [
     firstName: "Nikola Ilić",
     lastName: "",
     avatarURL: "/assets/users/sr_boy.png",
-    createdAt: new Date("December 01 2026 22:39:49"),
+    createdAt: new Date("December 27 2026 22:39:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 2
@@ -524,7 +524,7 @@ export const postsSR = [
     firstName: "Nikola Ilić",
     lastName: "",
     avatarURL: "/assets/users/sr_boy.png",
-    createdAt: new Date("December 02 2026 19:40:49"),
+    createdAt: new Date("December 28 2026 19:40:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 55
@@ -540,7 +540,7 @@ export const postsSR = [
     firstName: "Nikola Ilić",
     lastName: "",
     avatarURL: "/assets/users/sr_boy.png",
-    createdAt: new Date("December 02 2026 10:50:49"),
+    createdAt: new Date("December 28 2026 10:50:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 74
@@ -556,7 +556,7 @@ export const postsSR = [
     firstName: "Nikola Ilić",
     lastName: "",
     avatarURL: "/assets/users/sr_boy.png",
-    createdAt: new Date("December 01 2026 23:28:49"),
+    createdAt: new Date("December 27 2026 23:28:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 3
@@ -572,7 +572,7 @@ export const postsSR = [
     firstName: "Ivana Stojić",
     lastName: "",
     avatarURL: "/assets/users/sr_folk.png",
-    createdAt: new Date("December 02 2026 01:52:49"),
+    createdAt: new Date("December 28 2026 01:52:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 16
@@ -588,7 +588,7 @@ export const postsSR = [
     firstName: "Ivana Stojić",
     lastName: "",
     avatarURL: "/assets/users/sr_folk.png",
-    createdAt: new Date("December 02 2026 16:02:49"),
+    createdAt: new Date("December 28 2026 16:02:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 17
@@ -604,7 +604,7 @@ export const postsSR = [
     firstName: "Ivana Stojić",
     lastName: "",
     avatarURL: "/assets/users/sr_folk.png",
-    createdAt: new Date("December 02 2026 18:53:49"),
+    createdAt: new Date("December 28 2026 18:53:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 10
@@ -620,7 +620,7 @@ export const postsSR = [
     firstName: "Ivana Stojić",
     lastName: "",
     avatarURL: "/assets/users/sr_folk.png",
-    createdAt: new Date("December 02 2026 20:52:49"),
+    createdAt: new Date("December 28 2026 20:52:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 31
@@ -636,7 +636,7 @@ export const postsSR = [
     firstName: "Ivana Stojić",
     lastName: "",
     avatarURL: "/assets/users/sr_folk.png",
-    createdAt: new Date("December 02 2026 06:52:49"),
+    createdAt: new Date("December 28 2026 06:52:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 12
@@ -652,7 +652,7 @@ export const postsSR = [
     firstName: "Marko Jovanović",
     lastName: "",
     avatarURL: "/assets/users/sr_teacher.png",
-    createdAt: new Date("December 02 2026 13:51:49"),
+    createdAt: new Date("December 28 2026 13:51:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 111
@@ -668,7 +668,7 @@ export const postsSR = [
     firstName: "Marko Jovanović",
     lastName: "",
     avatarURL: "/assets/users/sr_teacher.png",
-    createdAt: new Date("December 02 2026 09:53:49"),
+    createdAt: new Date("December 28 2026 09:53:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 88
@@ -684,7 +684,7 @@ export const postsSR = [
     firstName: "Marko Jovanović",
     lastName: "",
     avatarURL: "/assets/users/sr_teacher.png",
-    createdAt: new Date("December 02 2026 12:12:49"),
+    createdAt: new Date("December 28 2026 12:12:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 102
@@ -700,7 +700,7 @@ export const postsSR = [
     firstName: "Marko Jovanović",
     lastName: "",
     avatarURL: "/assets/users/sr_teacher.png",
-    createdAt: new Date("December 02 2026 17:42:49"),
+    createdAt: new Date("December 28 2026 17:42:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 76
@@ -716,7 +716,7 @@ export const postsSR = [
     firstName: "Marko Jovanović",
     lastName: "",
     avatarURL: "/assets/users/sr_teacher.png",
-    createdAt: new Date("December 02 2026 21:41:49"),
+    createdAt: new Date("December 28 2026 21:41:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 11
@@ -732,7 +732,7 @@ export const postsSR = [
     firstName: "Milena Petrović",
     lastName: "",
     avatarURL: "/assets/users/sr_disco.png",
-    createdAt: new Date("December 02 2026 01:53:49"),
+    createdAt: new Date("December 28 2026 01:53:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 631
@@ -748,7 +748,7 @@ export const postsSR = [
     firstName: "Milena Petrović",
     lastName: "",
     avatarURL: "/assets/users/sr_disco.png",
-    createdAt: new Date("December 01 2026 23:27:49"),
+    createdAt: new Date("December 27 2026 23:27:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 334
@@ -764,7 +764,7 @@ export const postsSR = [
     firstName: "Milena Petrović",
     lastName: "",
     avatarURL: "/assets/users/sr_disco.png",
-    createdAt: new Date("December 02 2026 01:11:49"),
+    createdAt: new Date("December 28 2026 01:11:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 223
@@ -780,7 +780,7 @@ export const postsSR = [
     firstName: "Milena Petrović",
     lastName: "",
     avatarURL: "/assets/users/sr_disco.png",
-    createdAt: new Date("December 02 2026 13:44:49"),
+    createdAt: new Date("December 28 2026 13:44:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 445
@@ -796,7 +796,7 @@ export const postsSR = [
     firstName: "Milena Petrović",
     lastName: "",
     avatarURL: "/assets/users/sr_disco.png",
-    createdAt: new Date("December 02 2026 16:06:49"),
+    createdAt: new Date("December 28 2026 16:06:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 214
@@ -812,7 +812,7 @@ export const postsSR = [
     firstName: "Milena Petrović",
     lastName: "",
     avatarURL: "/assets/users/sr_disco.png",
-    createdAt: new Date("December 02 2026 11:31:49"),
+    createdAt: new Date("December 28 2026 11:31:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 232
@@ -828,7 +828,7 @@ export const postsSR = [
     firstName: "SanjamLiJa",
     lastName: "",
     avatarURL: "/assets/users/sr_sanjalica.png",
-    createdAt: new Date("December 01 2026 23:51:49"),
+    createdAt: new Date("December 27 2026 23:51:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 1203
@@ -845,7 +845,7 @@ export const postsSR = [
           upvotedBy: [],
           downvotedBy: []
         },
-        createdAt: new Date("December 03 2026 07:12:52"),
+        createdAt: new Date("December 29 2026 10:35:15"),
         updatedAt: "formatDate()"
       }
     ]
@@ -859,7 +859,7 @@ export const postsSR = [
     firstName: "SanjamLiJa",
     lastName: "",
     avatarURL: "/assets/users/sr_sanjalica.png",
-    createdAt: new Date("December 01 2026 22:22:49"),
+    createdAt: new Date("December 27 2026 22:22:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 2362
@@ -875,7 +875,7 @@ export const postsSR = [
     firstName: "SanjamLiJa",
     lastName: "",
     avatarURL: "/assets/users/sr_sanjalica.png",
-    createdAt: new Date("December 02 2026 15:41:49"),
+    createdAt: new Date("December 28 2026 15:41:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 920
@@ -891,7 +891,7 @@ export const postsSR = [
     firstName: "SanjamLiJa",
     lastName: "",
     avatarURL: "/assets/users/sr_sanjalica.png",
-    createdAt: new Date("December 02 2026 02:14:49"),
+    createdAt: new Date("December 28 2026 02:14:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 542
@@ -908,7 +908,7 @@ export const postsSR = [
           upvotedBy: [],
           downvotedBy: []
         },
-        createdAt: new Date("December 03 2026 07:12:52"),
+        createdAt: new Date("December 29 2026 10:35:15"),
         updatedAt: "formatDate()"
       },
       {
@@ -922,7 +922,7 @@ export const postsSR = [
           upvotedBy: [],
           downvotedBy: []
         },
-        createdAt: new Date("December 03 2026 07:12:52"),
+        createdAt: new Date("December 29 2026 10:35:15"),
         updatedAt: "formatDate()"
       }
     ]
@@ -936,7 +936,7 @@ export const postsSR = [
     firstName: "SanjamLiJa",
     lastName: "",
     avatarURL: "/assets/users/sr_sanjalica.png",
-    createdAt: new Date("December 02 2026 16:38:49"),
+    createdAt: new Date("December 28 2026 16:38:49"),
     updatedAt: formatDate(),
     likes: {
       likeCount: 843
