@@ -313,7 +313,7 @@ export const fi = {
       "status": "RATKAISTU",
       "note": "Verkko on suojattu. Hienoa työtä!"
     },
-    "timerExpiredContinue": "Aika on loppunut. Jatka viimeiseen haasteeseen, vaikka et onnistunut hallitsemaan disinformaatiota.",
+    "timerExpiredContinue": "Aika on loppunut. Voit silti suorittaa haasteet loppuun ja edetä viimeiseen haasteeseen.",
     "completionTimeMsg": "Suoritit pakohuoneen {{minutes}} minuutissa ja {{seconds}} sekunnissa!"
   },
   "errors": {

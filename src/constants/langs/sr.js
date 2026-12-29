@@ -313,7 +313,7 @@ export const sr = {
       "status": "REŠENO",
       "note": "Mreža je zaštićena. Odličan rad!"
     },
-    "timerExpiredContinue": "Vreme je isteklo. Nastavi do završnog izazova čak i ako nisi uspeo/la da kontrolišeš dezinformacije.",
+    "timerExpiredContinue": "Vreme je isteklo. I dalje možeš da završiš izazove i stigneš do završnog izazova.",
     "completionTimeMsg": "Escape room ste završili za {{minutes}} minuta i {{seconds}} sekundi!"
   },
   "errors": {

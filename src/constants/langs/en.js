@@ -313,7 +313,7 @@ export const en = {
       "status": "RESOLVED",
       "note": "The network is protected. Great job!"
     },
-    "timerExpiredContinue": "Time is up. Continue to the final challenge even if you were not able to control misinformation.",
+    "timerExpiredContinue": "Time is up. You can still finish the challenges and reach the final one.",
     "completionTimeMsg": "You completed the escape room in {{minutes}} minutes and {{seconds}} seconds!"
   },
   "errors": {
