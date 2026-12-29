@@ -627,6 +627,8 @@
   margin: 0 0 1rem;
   font-size: 0.78rem;
   line-height: 1.45;
-  opacity: 0.72;
+  /* Stated, not inherited: the form sits on a dark panel, and the page's
+     default black left this unreadable (1.2:1). Same grey as the subtitle. */
+  color: rgba(255, 255, 255, 0.7);
   max-width: 34rem;
 }
