@@ -64,6 +64,7 @@ jobs:
             madridonfire.jpg; do
             cp "dist/assets/$img" engine/assets/
           done
+          cp -R dist/assets/flags engine/assets/flags
           if grep -rilE "data/xAPI|Basic [A-Za-z0-9+/=]{16,}" engine >/dev/null; then
             echo "::error::the engine shell carries something shaped like an LRS credential"
             exit 1
