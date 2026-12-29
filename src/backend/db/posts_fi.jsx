@@ -510,7 +510,7 @@ export const postsFI = [
     username: "IidaDesign",
     firstName: "Iida Kallio",
     lastName: "",
-    avatarURL: "/assets/users/fi_mm2.png",
+    avatarURL: "/assets/users/IidaKallio.png",
     createdAt: new Date("December 02 2026 03:36:49"),
     updatedAt: formatDate(),
     likes: {
@@ -526,7 +526,7 @@ export const postsFI = [
     username: "IidaDesign",
     firstName: "Iida Kallio",
     lastName: "",
-    avatarURL: "/assets/users/fi_mm2.png",
+    avatarURL: "/assets/users/IidaKallio.png",
     createdAt: new Date("December 02 2026 14:54:49"),
     updatedAt: formatDate(),
     likes: {
@@ -542,7 +542,7 @@ export const postsFI = [
     username: "IidaDesign",
     firstName: "Iida Kallio",
     lastName: "",
-    avatarURL: "/assets/users/fi_mm2.png",
+    avatarURL: "/assets/users/IidaKallio.png",
     createdAt: new Date("December 02 2026 21:21:49"),
     updatedAt: formatDate(),
     likes: {
@@ -558,7 +558,7 @@ export const postsFI = [
     username: "IidaDesign",
     firstName: "Iida Kallio",
     lastName: "",
-    avatarURL: "/assets/users/fi_mm2.png",
+    avatarURL: "/assets/users/IidaKallio.png",
     createdAt: new Date("December 02 2026 12:00:49"),
     updatedAt: formatDate(),
     likes: {
@@ -574,7 +574,7 @@ export const postsFI = [
     username: "IidaDesign",
     firstName: "Iida Kallio",
     lastName: "",
-    avatarURL: "/assets/users/fi_mm2.png",
+    avatarURL: "/assets/users/IidaKallio.png",
     createdAt: new Date("December 02 2026 20:22:49"),
     updatedAt: formatDate(),
     likes: {
@@ -590,7 +590,7 @@ export const postsFI = [
     username: "IidaDesign",
     firstName: "Iida Kallio",
     lastName: "",
-    avatarURL: "/assets/users/fi_mm2.png",
+    avatarURL: "/assets/users/IidaKallio.png",
     createdAt: new Date("December 02 2026 18:24:49"),
     updatedAt: formatDate(),
     likes: {
