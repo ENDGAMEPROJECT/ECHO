@@ -99,13 +99,15 @@ export const Admin = () => {
         if (savedUsernames) {
             try {
                 const usernames = JSON.parse(savedUsernames);
-                const restored = usernames
-                    .map(uname => userState.allUsers.find(u => u.username === uname))
-                    .filter(Boolean);
-                if (restored.length === 5) {
-                    setSuspectUsersCount(restored.length);
-                    setSuspectUsers(restored);
-                    return;
+                if (Array.isArray(usernames) && usernames.length > 0) {
+                    const restored = usernames
+                        .map(uname => userState.allUsers.find(u => u.username === uname))
+                        .filter(Boolean);
+                    if (restored.length === usernames.length) {
+                        setSuspectUsersCount(restored.length);
+                        setSuspectUsers(restored);
+                        return;
+                    }
                 }
             } catch (e) {
                 console.error('Error restoring saved usernames:', e);
