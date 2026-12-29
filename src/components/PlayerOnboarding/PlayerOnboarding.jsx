@@ -14,6 +14,7 @@ import statementsData from "../../pages/CommunityNote/CommunityNoteStatements.js
 import { externalFinal } from "../../content/external.js";
 // Utility for resolving asset paths (videos, images, etc.)
 import { assetPath } from "../../utils/assetPath";
+import { RoomVideo, isEmbedVideoUrl } from "../RoomVideo/RoomVideo.jsx";
 
 /**
  * PlayerOnboarding Component
@@ -204,6 +205,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
    * @returns {Promise<boolean>} True if video is accessible, false otherwise
    */
   const checkVideoExists = async (path) => {
+    if (isEmbedVideoUrl(path)) return true;
     // Check DOM availability (SSR safety)
     const canUseDom = typeof window !== "undefined" && typeof document !== "undefined";
     if (!canUseDom) return false;
@@ -559,7 +561,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
           <span className="phone-rotate-text">{tx("playerOnboarding.rotatePhoneMessage", "Rotate your phone")}</span>
         </div>
         {/* Full-screen video player for intro sequence */}
-        <video
+        <RoomVideo
           ref={intro1VideoRef}
           className="onboarding-video-fullscreen"
           src={intro1Path}
@@ -620,7 +622,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
           <span className="phone-rotate-text">{tx("playerOnboarding.rotatePhoneMessage", "Rotate your phone")}</span>
         </div>
         {/* Full-screen video player for second intro sequence */}
-        <video
+        <RoomVideo
           ref={intro2VideoRef}
           className="onboarding-video-fullscreen"
           src={intro2Path}

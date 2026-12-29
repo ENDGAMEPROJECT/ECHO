@@ -16,6 +16,7 @@ import { externalHints } from "../../content/external.js";
 import { useXAPI, XAPI_VERBS } from "../../contexts/XAPIProvider";
 // Import utility function to resolve asset paths
 import { assetPath } from "../../utils/assetPath";
+import { RoomVideo } from "../RoomVideo/RoomVideo.jsx";
 
 /**
  * HintsApp Component - Escape Room Hints Application
@@ -200,7 +201,7 @@ export const HintsApp = () => {
           Plays automatically and supports inline playback on mobile
           Transitions between intro1 and intro2, then returns to app
         */}
-        <video
+        <RoomVideo
           ref={hintsVideoRef}
           className="hints-intro-video"
           src={introVideoSrc}
