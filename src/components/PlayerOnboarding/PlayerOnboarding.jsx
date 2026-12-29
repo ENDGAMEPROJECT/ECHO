@@ -34,6 +34,24 @@ import { assetPath } from "../../utils/assetPath";
 let _cachedName = "";
 let _cachedAge = "";
 
+const BUILTIN_LANGUAGES = [
+  { code: "es", name: "Español", flag: "https://flagcdn.com/w80/es.png", alt: "ES" },
+  { code: "en", name: "English", flag: "https://flagcdn.com/w80/gb.png", alt: "GB" },
+  { code: "fi", name: "Suomi", flag: "https://flagcdn.com/w80/fi.png", alt: "FI" },
+  { code: "sr", name: "Српски", flag: "https://flagcdn.com/w80/rs.png", alt: "RS" },
+];
+const BUILTIN_VIDEO_LANGS = ["es", "en", "fi", "sr"];
+
+const getLanguageDisplayName = (code) => {
+  try {
+    const raw = new Intl.DisplayNames([code], { type: "language" }).of(code);
+    if (raw) return raw.charAt(0).toUpperCase() + raw.slice(1);
+  } catch {
+    // Fallback to uppercase code if Intl.DisplayNames rejects code
+  }
+  return code.toUpperCase();
+};
+
 export const PlayerOnboarding = ({ onComplete }) => {
   // i18n hook - t() for translations, i18n for language configuration and change
   const { i18n, t } = useTranslation();
@@ -49,7 +67,9 @@ export const PlayerOnboarding = ({ onComplete }) => {
   const [playerName, setPlayerName] = useState(_cachedName);
   const [playerAge, setPlayerAge] = useState(_cachedAge);
   // Selected language for the game session (affects video selection and text translations)
-  const [selectedLanguage, setSelectedLanguage] = useState(i18n.language || "en");
+  const [selectedLanguage, setSelectedLanguage] = useState(
+    (i18n.resolvedLanguage || i18n.language || "en").split("-")[0].toLowerCase()
+  );
   // Form validation errors - keys are field names (name, age)
   const [errors, setErrors] = useState({});
   // Stores player profile data once form is validated (name, age, language)
@@ -62,6 +82,16 @@ export const PlayerOnboarding = ({ onComplete }) => {
   const [needsTapToPlay, setNeedsTapToPlay] = useState(true);
   // Track if intro videos are paused during playback
   const [isPaused, setIsPaused] = useState(false);
+
+  const languageOptions = useMemo(() => {
+    const supported = (i18n.options.supportedLngs || []).filter((l) => l && l !== "cimode");
+    const builtinMap = new Map(BUILTIN_LANGUAGES.map((item) => [item.code, item]));
+    const orderedBuiltins = BUILTIN_LANGUAGES.filter((item) => supported.includes(item.code));
+    const extras = supported
+      .filter((code) => !builtinMap.has(code))
+      .map((code) => ({ code, name: getLanguageDisplayName(code), flag: null, alt: "" }));
+    return [...orderedBuiltins, ...extras];
+  }, [i18n.options.supportedLngs]);
 
   // Translation helper - gets text in selectedLanguage with fallback to global t()
   const tx = (key, options = {}) => t(key, { lng: selectedLanguage, ...options });
@@ -117,7 +147,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
   // Memoized to avoid recomputation on every render
   const statements = useMemo(
     () => { const s = externalFinal() ?? statementsData;
-      return s[selectedLanguage] || s.en || []; },
+      return s[selectedLanguage] || s.en || Object.values(s)[0] || []; },
     [selectedLanguage]
   );
 
@@ -150,8 +180,10 @@ export const PlayerOnboarding = ({ onComplete }) => {
    */
   // A content bundle gives each intro a URL per language; otherwise the file
   // shipped with the build is used.
-  const getVideoPath = (introNumber, language) =>
-    roomVideo(`intro${introNumber}`, language, assetPath(`/assets/intro${introNumber}_${language}.mp4`));
+  const getVideoPath = (introNumber, language) => {
+    const fallbackLang = BUILTIN_VIDEO_LANGS.includes(language) ? language : "en";
+    return roomVideo(`intro${introNumber}`, language, assetPath(`/assets/intro${introNumber}_${fallbackLang}.mp4`));
+  };
 
   /**
    * Asynchronously probes if a video file exists and is loadable
@@ -677,55 +709,23 @@ export const PlayerOnboarding = ({ onComplete }) => {
                 {/* Show validation error message if errors exist */}
                 {errors.age && <span className="onboarding-error">{errors.age}</span>}
               </div>
-              {/* Language selection grid - shown only if multiple languages configured */}
-              {i18n.options.supportedLngs && i18n.options.supportedLngs.length > 0 && (
+              {/* Language selection grid - shown only if languages configured */}
+              {languageOptions.length > 0 && (
                 <div className="onboarding-field">
                   <label className="onboarding-label">{tx("playerOnboarding.languageLabel")}</label>
                   {/* Grid of language options with country flags */}
                   <div className="language-grid">
-                    {/* Spanish language button with ES flag */}
-                    {i18n.options.supportedLngs.includes("es") && <button
-                      type="button"
-                      // Highlight selected language
-                      className={`language-option ${selectedLanguage === "es" ? "selected" : ""}`}
-                      onClick={() => setSelectedLanguage("es")}
-                    >
-                      <img src="https://flagcdn.com/w80/es.png" alt="ES" className="language-flag" />
-                      <span className="language-name">Español</span>
-                    </button>}
-
-                    {/* English language button with GB flag */}
-                    {i18n.options.supportedLngs.includes("en") && <button
-                      type="button"
-                      // Highlight selected language
-                      className={`language-option ${selectedLanguage === "en" ? "selected" : ""}`}
-                      onClick={() => setSelectedLanguage("en")}
-                    >
-                      <img src="https://flagcdn.com/w80/gb.png" alt="GB" className="language-flag" />
-                      <span className="language-name">English</span>
-                    </button>}
-
-                    {/* Finnish language button with FI flag */}
-                    {i18n.options.supportedLngs.includes("fi") && <button
-                      type="button"
-                      // Highlight selected language
-                      className={`language-option ${selectedLanguage === "fi" ? "selected" : ""}`}
-                      onClick={() => setSelectedLanguage("fi")}
-                    >
-                      <img src="https://flagcdn.com/w80/fi.png" alt="FI" className="language-flag" />
-                      <span className="language-name">Suomi</span>
-                    </button>}
-
-                    {/* Serbian language button with RS flag */}
-                    {i18n.options.supportedLngs.includes("sr") && <button
-                      type="button"
-                      // Highlight selected language
-                      className={`language-option ${selectedLanguage === "sr" ? "selected" : ""}`}
-                      onClick={() => setSelectedLanguage("sr")}
-                    >
-                      <img src="https://flagcdn.com/w80/rs.png" alt="RS" className="language-flag" />
-                      <span className="language-name">Српски</span>
-                    </button>}
+                    {languageOptions.map(({ code, name, flag, alt }) => (
+                      <button
+                        key={code}
+                        type="button"
+                        className={`language-option ${selectedLanguage === code ? "selected" : ""}`}
+                        onClick={() => setSelectedLanguage(code)}
+                      >
+                        {flag && <img src={flag} alt={alt} className="language-flag" />}
+                        <span className="language-name">{name}</span>
+                      </button>
+                    ))}
                   </div>
                 </div>)}
 
