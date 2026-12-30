@@ -41,7 +41,8 @@
     "update-i18n-inverse": "node scripts/js_to_csv.mjs",
     "check:selection": "node scripts/selection-check.mjs",
     "check:hints": "node scripts/hints-check.mjs",
-    "check:grading": "node scripts/grading-check.mjs"
+    "check:grading": "node scripts/grading-check.mjs",
+    "check:display": "node scripts/display-check.mjs"
   },
   "eslintConfig": {
     "extends": [

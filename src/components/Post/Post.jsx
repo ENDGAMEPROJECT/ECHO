@@ -21,6 +21,28 @@ import { Comment } from "./components/Comment/Comment";
 import { getTimeDifference } from "../../utils/date.jsx";
 import { assetPath } from "../../utils/assetPath";
 
+/* The like count, as a count or as whatever the teacher wrote.
+ *
+ * A number (or a shorthand the room itself uses, like "4.8k") is formatted.
+ * Anything else is text someone chose on purpose — "500+", "many", "∞" — and
+ * parseFloat used to turn those into 500 and 0 respectively, quietly editing
+ * the room's copy. */
+const formatLikes = (raw) => {
+  if (raw == null || raw === "") return "0";
+  let num = null;
+  if (typeof raw === "number") num = raw;
+  else {
+    const s = String(raw).trim().toLowerCase();
+    if (/^\d+(\.\d+)?$/.test(s)) num = Number(s);
+    else if (/^\d+(\.\d+)?m$/.test(s)) num = parseFloat(s) * 1_000_000;
+    else if (/^\d+(\.\d+)?k$/.test(s)) num = parseFloat(s) * 1_000;
+    else return String(raw);
+  }
+  if (num >= 1_000_000) return (num / 1_000_000).toFixed(num % 1_000_000 === 0 ? 0 : 1).replace(/\.0$/, "") + "M";
+  if (num >= 1_000) return (num / 1_000).toFixed(num % 1_000 === 0 ? 0 : 1).replace(/\.0$/, "") + "k";
+  return String(num);
+};
+
 /**
  * Is this post's attachment a video?
  *
@@ -265,24 +287,7 @@ const Post = ({ post, shouldFlash = false }) => {
               )}
               
               {/* Like count with formatting (e.g., 1.2M, 3.5k, 125) */}
-              <span>{(() => {
-                const raw = post?.likes?.likeCount ?? 0;
-                let num;
-                // Handle both numeric and string formats
-                if (typeof raw === "number") {
-                  num = raw;
-                } else {
-                  const s = String(raw).trim().toLowerCase();
-                  // Parse formatted strings like "4.8k" or "1.2M"
-                  if (s.endsWith("m")) num = parseFloat(s) * 1_000_000;
-                  else if (s.endsWith("k")) num = parseFloat(s) * 1_000;
-                  else num = parseFloat(s) || 0;
-                }
-                // Format large numbers for display
-                if (num >= 1_000_000) return (num / 1_000_000).toFixed(num % 1_000_000 === 0 ? 0 : 1).replace(/\.0$/, "") + "M";
-                if (num >= 1_000) return (num / 1_000).toFixed(num % 1_000 === 0 ? 0 : 1).replace(/\.0$/, "") + "k";
-                return String(num);
-              })()}</span>
+              <span>{formatLikes(post?.likes?.likeCount)}</span>
             </div>
           </Slide>
         </div>
