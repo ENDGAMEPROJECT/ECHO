@@ -26,6 +26,7 @@ export const NewPostLauncher = () => {
     challenge3Completed,
     challengeFinalCompleted,
     challengeFinalInstructionsRead,
+    escapeTimerExpired,
   } = useStats();
   // XAPI tracking helper: track when user starts challenge 4
   const { trackChallengeStarted } = useXAPI();
@@ -38,9 +39,15 @@ export const NewPostLauncher = () => {
     position: { top: 0, left: 0 },
   });
 
-  // Determine lock message: show if challenges 1-3 incomplete OR final challenge incomplete without reading instructions
+  /* When the clock runs out the room tells players to go to the final
+     challenge anyway — "even if you were not able to control misinformation".
+     The gates below are there to pace a run that is still going; with the
+     time gone they only lock a class out of the one challenge the lesson
+     ends on, while the screen is telling them to open it. */
   let lockMessageKey = null;
-  if (!challenge1Completed || !challenge2Completed || !challenge3Completed) {
+  if (escapeTimerExpired && !challengeFinalCompleted) {
+    lockMessageKey = null;
+  } else if (!challenge1Completed || !challenge2Completed || !challenge3Completed) {
     // Gate: user must complete challenges 1-3 before creating posts
     lockMessageKey = "desktop.popup.completeAllChallenges";
   } else if (!challengeFinalCompleted && !challengeFinalInstructionsRead) {

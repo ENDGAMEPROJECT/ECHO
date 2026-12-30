@@ -40,7 +40,8 @@
     "update-i18n": "node scripts/download_from_excel.mjs && node scripts/content-check.mjs",
     "update-i18n-inverse": "node scripts/js_to_csv.mjs",
     "check:selection": "node scripts/selection-check.mjs",
-    "check:hints": "node scripts/hints-check.mjs"
+    "check:hints": "node scripts/hints-check.mjs",
+    "check:grading": "node scripts/grading-check.mjs"
   },
   "eslintConfig": {
     "extends": [
