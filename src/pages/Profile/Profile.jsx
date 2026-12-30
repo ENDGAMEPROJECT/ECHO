@@ -16,7 +16,7 @@ import {
 import { useUser } from "../../contexts/UserProvider.jsx";
 import { StatsPanel } from "../../components/StatsPanel/StatsPanel";
 // Utilities: localization helper
-import { getLocalizedContent } from "../../utils/i18nHelpers.jsx";
+import { getLocalizedContent, splitAtFirstColon } from "../../utils/i18nHelpers.jsx";
 
 // Classification constants for bot/human detection
 const CLASSIFICATION = {
@@ -124,7 +124,7 @@ export const Profile = () => {
     sendStatement(
       XAPI_VERBS.LOOKED_AT,
       {
-        id: `${ECHO_ACTIVITIES.PROFILE.id}/${username}`,
+        id: `${ECHO_ACTIVITIES.PROFILE.id}/${encodeURIComponent(username)}`,
         definition: {
           name: { en: `Account: ${username}` },
           type: "http://adlnet.gov/expapi/activities/profile",
@@ -205,7 +205,7 @@ export const Profile = () => {
     sendStatement(
       XAPI_VERBS.ATTEMPTED,
       {
-        id: `${ECHO_ACTIVITIES.PUZZLE_1.id}/account/${currentUser?.username}`,
+        id: `${ECHO_ACTIVITIES.PUZZLE_1.id}/account/${encodeURIComponent(currentUser?.username)}`,
         definition: {
           name: { en: `Account Classification: ${currentUser?.username}` },
           type: "http://adlnet.gov/expapi/activities/cmi.interaction",
@@ -549,7 +549,11 @@ export const Profile = () => {
 
               {/* Quiz options: checkboxes for bot indicators */}
               <div className="classification-quiz-options">
-                {QUIZ_INDICATOR_KEYS.map((optionKey) => (
+                {QUIZ_INDICATOR_KEYS.map((optionKey) => {
+                  const [label, description] = splitAtFirstColon(
+                    t(`admin.hintContent.${optionKey}`),
+                  );
+                  return (
                   <label
                     key={optionKey}
                     className="classification-quiz-option"
@@ -565,7 +569,7 @@ export const Profile = () => {
                       <div style={{ display: "flex", flexDirection: "row", gap: "0.5rem" }}>
                         <strong>
                           {/* Indicator label (title only) */}
-                          {t(`admin.hintContent.${optionKey}`).split(":")[0]}
+                          {label}
 
                           {" "}  {" "}
                           <button
@@ -592,11 +596,12 @@ export const Profile = () => {
                           display: expandedHints[optionKey] ? "inline" : "none",
                         }}
                       >
-                        {t(`admin.hintContent.${optionKey}`).split(":")[1]}
+                        {description}
                       </span>
                     </div>
                   </label>
-                ))}
+                  );
+                })}
               </div>
 
               {quizError && (

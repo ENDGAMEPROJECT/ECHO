@@ -34,7 +34,7 @@ const XAPI_AUTH_HEADER = () => getBasicAuthHeader(xapiAuth());
  * after this module has been evaluated. */
 const ENDGAME_BASE = "https://endgameproject.github.io/xapi";
 const DEFAULT_ROOM_BASE = `${ENDGAME_BASE}/escape-rooms/echo`;
-const roomBase = () => String(roomSetting("xapi.activityIdBase", DEFAULT_ROOM_BASE)).replace(/\/+$/, "");
+export const roomBase = () => String(roomSetting("xapi.activityIdBase", DEFAULT_ROOM_BASE)).replace(/\/+$/, "");
 const RWTH_VERBS = "https://xapi.elearn.rwth-aachen.de/definitions/ide/verbs";
 const RWTH_ACTIVITIES = "https://xapi.elearn.rwth-aachen.de/definitions/seriousGames/activities";
 
@@ -133,7 +133,7 @@ export const XAPI_ACTIVITY_TYPES = {
   PUZZLE: "http://adlnet.gov/expapi/activities/assessment",
 };
 
-// ENDGAME ECHO escape room activities
+// ENDGAME ECHO escape room activities (resolved at use time so bundle settings apply)
 export const ECHO_ACTIVITIES = {
   GAME: {
     get id() { return `${roomBase()}`; },
@@ -507,7 +507,7 @@ export const XAPIProvider = ({ children }) => {
     return sendStatement(
       XAPI_VERBS.ANSWERED,
       {
-        id: `${ENDGAME_BASE}/activities/puzzle/1/quiz/${username}`,
+        id: `${ENDGAME_BASE}/activities/puzzle/1/quiz/${encodeURIComponent(username)}`,
         definition: {
           name: { "en-US": `Bot Indicators Quiz: ${username}` },
           type: "http://adlnet.gov/expapi/activities/assessment",

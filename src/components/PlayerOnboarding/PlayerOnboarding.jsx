@@ -1,5 +1,5 @@
 import "./PlayerOnboarding.css";
-import { roomVideo, roomSetting } from "../../content/external.js";
+import { roomTitle, roomVideo, roomSetting } from "../../content/external.js";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 // xAPI tracker context for learning analytics - tracks player interactions
@@ -14,6 +14,7 @@ import statementsData from "../../pages/CommunityNote/CommunityNoteStatements.js
 import { externalFinal } from "../../content/external.js";
 // Utility for resolving asset paths (videos, images, etc.)
 import { assetPath } from "../../utils/assetPath";
+import { RoomVideo, isEmbedVideoUrl } from "../RoomVideo/RoomVideo.jsx";
 
 /**
  * PlayerOnboarding Component
@@ -33,6 +34,8 @@ import { assetPath } from "../../utils/assetPath";
 // refresh or "Start Over" (both trigger a full page reload).
 let _cachedName = "";
 let _cachedAge = "";
+
+const BUILTIN_VIDEO_LANGS = ["es", "en", "fi", "sr"];
 
 /* A room setting a teacher writes once per language: room.json holds
    {"en": "ECHO", "es": "ECO"}, and a screen needs the one it is showing.
@@ -86,7 +89,9 @@ export const PlayerOnboarding = ({ onComplete }) => {
   const [playerName, setPlayerName] = useState(_cachedName);
   const [playerAge, setPlayerAge] = useState(_cachedAge);
   // Selected language for the game session (affects video selection and text translations)
-  const [selectedLanguage, setSelectedLanguage] = useState(i18n.language || "en");
+  const [selectedLanguage, setSelectedLanguage] = useState(
+    (i18n.resolvedLanguage || i18n.language || "en").split("-")[0].toLowerCase()
+  );
   // Form validation errors - keys are field names (name, age)
   const [errors, setErrors] = useState({});
   // Stores player profile data once form is validated (name, age, language)
@@ -154,7 +159,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
   // Memoized to avoid recomputation on every render
   const statements = useMemo(
     () => { const s = externalFinal() ?? statementsData;
-      return s[selectedLanguage] || s.en || []; },
+      return s[selectedLanguage] || s.en || Object.values(s)[0] || []; },
     [selectedLanguage]
   );
 
@@ -185,6 +190,11 @@ export const PlayerOnboarding = ({ onComplete }) => {
     selectedLanguage,
   ) ?? t("header.appName", { lng: selectedLanguage });
 
+  useEffect(() => {
+    const title = roomTitle(selectedLanguage);
+    if (title) document.title = title;
+  }, [selectedLanguage]);
+
   /**
    * Builds absolute path to intro video file
    * @param {number} introNumber - which intro (1 or 2)
@@ -193,8 +203,10 @@ export const PlayerOnboarding = ({ onComplete }) => {
    */
   // A content bundle gives each intro a URL per language; otherwise the file
   // shipped with the build is used.
-  const getVideoPath = (introNumber, language) =>
-    roomVideo(`intro${introNumber}`, language, assetPath(`/assets/intro${introNumber}_${language}.mp4`));
+  const getVideoPath = (introNumber, language) => {
+    const fallbackLang = BUILTIN_VIDEO_LANGS.includes(language) ? language : "en";
+    return roomVideo(`intro${introNumber}`, language, assetPath(`/assets/intro${introNumber}_${fallbackLang}.mp4`));
+  };
 
   /**
    * Asynchronously probes if a video file exists and is loadable
@@ -204,6 +216,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
    * @returns {Promise<boolean>} True if video is accessible, false otherwise
    */
   const checkVideoExists = async (path) => {
+    if (isEmbedVideoUrl(path)) return true;
     // Check DOM availability (SSR safety)
     const canUseDom = typeof window !== "undefined" && typeof document !== "undefined";
     if (!canUseDom) return false;
@@ -559,7 +572,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
           <span className="phone-rotate-text">{tx("playerOnboarding.rotatePhoneMessage", "Rotate your phone")}</span>
         </div>
         {/* Full-screen video player for intro sequence */}
-        <video
+        <RoomVideo
           ref={intro1VideoRef}
           className="onboarding-video-fullscreen"
           src={intro1Path}
@@ -620,7 +633,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
           <span className="phone-rotate-text">{tx("playerOnboarding.rotatePhoneMessage", "Rotate your phone")}</span>
         </div>
         {/* Full-screen video player for second intro sequence */}
-        <video
+        <RoomVideo
           ref={intro2VideoRef}
           className="onboarding-video-fullscreen"
           src={intro2Path}
@@ -720,8 +733,8 @@ export const PlayerOnboarding = ({ onComplete }) => {
                 {/* Show validation error message if errors exist */}
                 {errors.age && <span className="onboarding-error">{errors.age}</span>}
               </div>
-              {/* Language selection grid - shown only if multiple languages configured */}
-              {i18n.options.supportedLngs && i18n.options.supportedLngs.length > 0 && (
+              {/* Language selection grid - shown only if languages configured */}
+              {offeredLanguages(i18n).length > 0 && (
                 <div className="onboarding-field">
                   <label className="onboarding-label">{tx("playerOnboarding.languageLabel")}</label>
                   {/* Grid of language options with country flags */}
@@ -732,7 +745,10 @@ export const PlayerOnboarding = ({ onComplete }) => {
                         type="button"
                         // Highlight selected language
                         className={`language-option ${selectedLanguage === code ? "selected" : ""}`}
-                        onClick={() => setSelectedLanguage(code)}
+                        onClick={() => {
+                          setSelectedLanguage(code);
+                          localStorage.setItem("echo:playerLanguage", code);
+                        }}
                       >
                         {LANGUAGE_FLAG[code] && (
                           <img

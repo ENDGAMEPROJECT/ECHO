@@ -140,7 +140,7 @@ const Post = ({ post, shouldFlash = false }) => {
         {/* User avatar with special styling for ECHO Oficial account */}
         <img
           className={getLocalizedContent(post?.firstName, i18n.language) === "ECHO Oficial" ? "echo-logo-mini" : ""}
-          src={assetPath(userDetails?.avatarURL || post?.avatarURL || post?._feedAvatarURL || "")}
+          src={assetPath(post?.avatarURL || post?._feedAvatarURL || userDetails?.avatarURL || "")}
           alt={userDetails?.firstName || getLocalizedContent(post?.firstName, i18n.language)}
         />{" "}
       </div>
@@ -170,7 +170,7 @@ const Post = ({ post, shouldFlash = false }) => {
             
             {/* Relative time since post creation (e.g., "2 hours ago") */}
             <span className="date">
-              {getTimeDifference(post?.createdAt, i18n.language)}
+              {post?._isFeedPost ? (post?.createdAt ?? "") : getTimeDifference(post?.createdAt, i18n.language)}
             </span>
             
             {/* Admin action menu button - only visible to admin users */}

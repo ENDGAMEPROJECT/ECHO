@@ -116,7 +116,10 @@ export const Admin = () => {
         // the restore, because it is what a saved list has to match.
         const wantBots = roomSetting("sampling.bots", 3);
         const wantHumans = roomSetting("sampling.humans", 2);
-        const wanted = wantedCount(wantBots, wantHumans);
+        // A room with fewer accounts than it asks for shows all it has, so that is
+        // what a saved list is compared with.
+        const available = (isBot) => userState.allUsers.filter(u => u.puzzle?.isBot === isBot).length;
+        const wanted = wantedCount(Math.min(wantBots, available(true)), Math.min(wantHumans, available(false)));
 
         // Try to restore previous selection from sessionStorage (key from usernames, not IDs which change in Mirage)
         // The saved list is kept only if it is still the list this room asks

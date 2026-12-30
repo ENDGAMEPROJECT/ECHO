@@ -4,7 +4,7 @@ import { dismissBootScreen } from "./boot.js";
 import "./index.css";
 import App from "./App.jsx";
 import { makeServer } from "./server.jsx";
-import { initExternalContent, externalRoom } from "./content/external.js";
+import { initExternalContent, externalRoom, roomTitle } from "./content/external.js";
 import { initConfig, routerMode } from "./content/config.js";
 import { BrowserRouter, HashRouter } from "react-router-dom";
 import { PostsProvider } from "./contexts/PostsProvider.jsx";
@@ -50,17 +50,29 @@ await Promise.all([initConfig(), initExternalContent()]);
 applyExternalLocales();
 
 // Call make Server with initial language
-let initialLanguage = localStorage.getItem('i18nextLng') || 'en';
-// Normalizar el idioma a solo las primeras 2 letras (por si viene como 'en-US')
-initialLanguage = initialLanguage.split('-')[0].toLowerCase();
-// A bundle declares its own languages; fall back to its default if the stored
-// one is not among them.
+const urlLang = new URLSearchParams(window.location.search).get('lang');
+const playerLang = localStorage.getItem('echo:playerLanguage');
 const room = externalRoom();
-if (room && !(room.languages ?? []).includes(initialLanguage)) {
-  initialLanguage = room.defaultLanguage ?? room.languages[0];
-  i18n.changeLanguage(initialLanguage);
+let initialLanguage;
+if (room) {
+  const candidate = urlLang || playerLang || room.defaultLanguage || room.languages[0];
+  initialLanguage = candidate.split('-')[0].toLowerCase();
+  if (!(room.languages ?? []).includes(initialLanguage)) {
+    initialLanguage = (room.defaultLanguage ?? room.languages[0]).split('-')[0].toLowerCase();
+  }
+  await i18n.changeLanguage(initialLanguage);
+} else {
+  // Normalizar el idioma a solo las primeras 2 letras (por si viene como 'en-US')
+  initialLanguage = (localStorage.getItem('i18nextLng') || 'en').split('-')[0].toLowerCase();
 }
 console.log('🌐 Idioma inicial detectado:', initialLanguage);
+const syncDocumentTitle = (lng) => {
+  const lang = (lng || initialLanguage || 'en').split('-')[0].toLowerCase();
+  const title = roomTitle(lang);
+  if (title) document.title = title;
+};
+syncDocumentTitle(initialLanguage);
+i18n.on('languageChanged', syncDocumentTitle);
 makeServer({ language: initialLanguage });
 
 /* Hash routing for hosts that cannot rewrite unknown paths to index.html —

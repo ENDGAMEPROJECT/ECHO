@@ -13,9 +13,10 @@ import { FaTimes, FaMinus, FaLightbulb, FaChevronLeft, FaPlay } from "react-icon
 import hintsDataRaw from "./HintsData.json";
 import { externalHints } from "../../content/external.js";
 // Import xAPI tracking for learning analytics
-import { useXAPI, XAPI_VERBS } from "../../contexts/XAPIProvider";
+import { useXAPI, XAPI_VERBS, roomBase } from "../../contexts/XAPIProvider";
 // Import utility function to resolve asset paths
 import { assetPath } from "../../utils/assetPath";
+import { RoomVideo } from "../RoomVideo/RoomVideo.jsx";
 
 /**
  * HintsApp Component - Escape Room Hints Application
@@ -111,7 +112,7 @@ export const HintsApp = () => {
    * Falls back to English if current language not available
    */
   const hintsData = externalHints() ?? hintsDataRaw;
-  const langHints = hintsData[lang] ?? hintsData["en"] ?? {};
+  const langHints = hintsData[lang] ?? hintsData["en"] ?? Object.values(hintsData)[0] ?? {};
   /**
    * Get array of hints for the current puzzle
    * Empty array if puzzle has no hints
@@ -140,12 +141,13 @@ export const HintsApp = () => {
    * @param {string} hintTitle - The context/title of the hint
    */
   const trackHintAsked = async (puzzleId, hintIdx, hintTitle) => {
+    const base = roomBase();
     // Send xAPI statement indicating a hint was requested
     await sendStatement(
       XAPI_VERBS.ASKED,
       {
         // Unique ID for this specific hint
-        id: `https://endgameproject.github.io/xapi/escape-rooms/echo/objects/hint-${puzzleId}-${hintIdx + 1}`,
+        id: `${base}/objects/hint-${puzzleId}-${hintIdx + 1}`,
         definition: {
           // Human-readable name of the hint
           name: { en: `Hint: ${hintTitle}` },
@@ -159,14 +161,14 @@ export const HintsApp = () => {
           // Parent activity: the puzzle this hint belongs to
           parent: [
             {
-              id: `https://endgameproject.github.io/xapi/escape-rooms/echo/rooms/puzzle-${puzzleId}`,
+              id: `${base}/rooms/puzzle-${puzzleId}`,
               definition: { name: { en: `Puzzle ${puzzleId}` } },
             },
           ],
           // Grouping activity: the overall ECHO game
           grouping: [
             {
-              id: "https://endgameproject.github.io/xapi/escape-rooms/echo",
+              id: base,
               definition: { name: { en: "ECHO" } },
             },
           ],
@@ -179,8 +181,9 @@ export const HintsApp = () => {
    * Construct the intro video source URL based on current language and video number
    * Returns null if no intro video is being shown
    */
+  const fallbackVideoLang = ["es", "en", "fi", "sr"].includes(lang) ? lang : "en";
   const introVideoSrc = showIntroVideo
-    ? roomVideo(`intro${showIntroVideo}`, lang, assetPath(`/assets/intro${showIntroVideo}_${lang}.mp4`))
+    ? roomVideo(`intro${showIntroVideo}`, lang, assetPath(`/assets/intro${showIntroVideo}_${fallbackVideoLang}.mp4`))
     : null;
 
   /**
@@ -200,7 +203,7 @@ export const HintsApp = () => {
           Plays automatically and supports inline playback on mobile
           Transitions between intro1 and intro2, then returns to app
         */}
-        <video
+        <RoomVideo
           ref={hintsVideoRef}
           className="hints-intro-video"
           src={introVideoSrc}
@@ -318,7 +321,7 @@ export const HintsApp = () => {
                       className="hints-context-btn"
                       onClick={() => {
                         // Track the hint request for learning analytics
-                        trackHintAsked(currentPuzzleId, idx, hint.context);
+                        trackHintAsked(currentPuzzleId, idx, withRoomVariables(hint.context));
                         // Show the selected hint
                         setSelectedContext(idx);
                       }}

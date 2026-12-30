@@ -7,7 +7,7 @@ const LOCALE_MAP = {
 };
 
 const resolveLocale = (lang = "en") =>
-  LOCALE_MAP[lang?.slice(0, 2)] ?? LOCALE_MAP.en;
+  LOCALE_MAP[lang?.slice(0, 2)] ?? (lang || LOCALE_MAP.en);
 
 /* A value the room stored as a date: a Date object, or a machine-readable
    string like 2026-03-11 or 2026-03-11T10:45:00Z. Anything else is something

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { roomVideo, roomSetting} from "../../content/external.js";
+import { roomVideo, roomSetting, roomAppName } from "../../content/external.js";
 import "./Desktop.css";
 import { MessagesApp } from "../../components/MessagesApp/MessagesApp";
 import { SocialMediaApp } from "../../components/SocialMediaApp/SocialMediaApp";
@@ -15,6 +15,7 @@ import { useXAPI, XAPI_VERBS, ECHO_ACTIVITIES } from "../../contexts/XAPIProvide
 import { FaChevronUp } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import { assetPath } from "../../utils/assetPath";
+import { RoomVideo } from "../../components/RoomVideo/RoomVideo.jsx";
 
 const SUCCESS_OUTRO_DELAY_MS = 6000;
 const FAIL_OUTRO_DELAY_MS = 6000;
@@ -61,7 +62,7 @@ export const Desktop = () => {
       fi: "fi-FI",
       sr: "sr-RS",
     };
-    return localeMap[i18n.language] || undefined;
+    return localeMap[i18n.language] || i18n.language || undefined;
   }, [i18n.language]);
   // Drawer configuration (not currently used but kept for future)
   const drawerConfig = useMemo(
@@ -100,10 +101,15 @@ export const Desktop = () => {
   const [needsTapToPlay, setNeedsTapToPlay] = useState(true);
   // Track if outro video is paused during playback
   const [isPaused, setIsPaused] = useState(false);
+  const supportedLanguages = useMemo(
+    () => (i18n.options.supportedLngs || []).filter((l) => l && l !== "cimode"),
+    [i18n.options.supportedLngs]
+  );
   // Selected language for outro video (localized version)
   const [outroLanguage, setOutroLanguage] = useState(() => {
-    const baseLanguage = i18n.resolvedLanguage || i18n.language || "es";
-    return ["es", "en", "fi", "sr"].includes(baseLanguage) ? baseLanguage : "es";
+    const supported = (i18n.options.supportedLngs || []).filter((l) => l && l !== "cimode");
+    const baseLanguage = (i18n.resolvedLanguage || i18n.language || supported[0] || "es").split("-")[0].toLowerCase();
+    return supported.includes(baseLanguage) ? baseLanguage : (supported[0] || "es");
   });
   // Track last flash tick to trigger countdown animation once
   const lastHandledFlashTickRef = useRef(escapeTimerFlashTick);
@@ -117,19 +123,20 @@ export const Desktop = () => {
   const isCountdownCritical = escapeTimerRemainingMs <= 5 * 60 * 1000;
   // Handler: dismiss boss notification
   const handleBossNotifDismiss = useCallback(() => setBossNotifVisible(false), []);
-  // Normalize i18n language to supported outro video languages
+  // Normalize i18n language to supported languages
   const normalizedLanguage = useMemo(() => {
-    const baseLanguage = i18n.resolvedLanguage || i18n.language || "es";
-    return ["es", "en", "fi", "sr"].includes(baseLanguage) ? baseLanguage : "es";
-  }, [i18n.language, i18n.resolvedLanguage]);
+    const baseLanguage = (i18n.resolvedLanguage || i18n.language || supportedLanguages[0] || "es").split("-")[0].toLowerCase();
+    return supportedLanguages.includes(baseLanguage) ? baseLanguage : (supportedLanguages[0] || "es");
+  }, [i18n.language, i18n.resolvedLanguage, supportedLanguages]);
   // Determine outro video src based on completion status (success/fail) and language
   const outroVideoSrc = useMemo(() => {
     if (!finalCompletionStatus) return null;
     const suffix = finalCompletionStatus === "success" ? "success" : "fail";
+    const fallbackLang = ["es", "en", "fi", "sr"].includes(outroLanguage) ? outroLanguage : "en";
     return roomVideo(
       suffix === 'success' ? 'outroSuccess' : 'outroFail',
       outroLanguage,
-      assetPath(`/assets/outro_${suffix}_${outroLanguage}.mp4`),
+      assetPath(`/assets/outro_${suffix}_${fallbackLang}.mp4`),
     );
   }, [finalCompletionStatus, outroLanguage]);
   // Check if outro video should be played (challenge done, not yet shown)
@@ -555,15 +562,15 @@ export const Desktop = () => {
           <button
             className={`app-launcher-card ${!missionBriefRead ? "is-locked" : ""}`}
             onClick={handleOpenSocial}
-            title={t("desktop.apps.social")}
+            title={roomAppName(i18n.language, t("desktop.apps.social"))}
           >
             <img
               className="launcher-image launcher-image--echo"
               src={assetPath(roomSetting("branding.logoShort", "/assets/echo-logo-short.png"))}
-              alt={t("desktop.apps.social")}
+              alt={roomAppName(i18n.language, t("desktop.apps.social"))}
             />
             <span className="launcher-label">
-              {t("desktop.apps.social")}
+              {roomAppName(i18n.language, t("desktop.apps.social"))}
             </span>
           </button>
           {/* Files app launcher: document explorer */}
@@ -699,7 +706,7 @@ export const Desktop = () => {
             </div>
             <span className="phone-rotate-text">{t("desktop.rotatePhoneMessage", "Rotate your phone")}</span>
           </div>
-          <video
+          <RoomVideo
             ref={outroVideoRef}
             className="outro-video-player"
             src={outroVideoSrc}
