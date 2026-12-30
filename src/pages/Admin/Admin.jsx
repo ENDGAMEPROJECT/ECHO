@@ -1,4 +1,5 @@
 import "./Admin.css";
+import { restoreSelection, wantedCount } from './selection.js';
 import { roomSetting } from "../../content/external.js";
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
@@ -94,15 +95,22 @@ export const Admin = () => {
         }
         if (!userState?.allUsers?.length) return;
 
+        // How many accounts this room puts in front of the player. Read before
+        // the restore, because it is what a saved list has to match.
+        const wantBots = roomSetting("sampling.bots", 3);
+        const wantHumans = roomSetting("sampling.humans", 2);
+        const wanted = wantedCount(wantBots, wantHumans);
+
         // Try to restore previous selection from sessionStorage (key from usernames, not IDs which change in Mirage)
+        // The saved list is kept only if it is still the list this room asks
+        // for: a hard-coded 5 here meant any other number re-drew the accounts
+        // on every visit, and the answers given for the ones that fell out
+        // went with them.
         const savedUsernames = sessionStorage.getItem('adminGameUsernames');
         if (savedUsernames) {
             try {
-                const usernames = JSON.parse(savedUsernames);
-                const restored = usernames
-                    .map(uname => userState.allUsers.find(u => u.username === uname))
-                    .filter(Boolean);
-                if (restored.length === 5) {
+                const restored = restoreSelection(JSON.parse(savedUsernames), userState.allUsers, wanted);
+                if (restored) {
                     setSuspectUsersCount(restored.length);
                     setSuspectUsers(restored);
                     return;
@@ -113,8 +121,6 @@ export const Admin = () => {
         }
 
         // First visit: sample bots and humans, in the numbers the room asks for.
-        const wantBots = roomSetting("sampling.bots", 3);
-        const wantHumans = roomSetting("sampling.humans", 2);
         const bots = userState.allUsers.filter(u => u.puzzle?.isBot === true);
         const humans = userState.allUsers.filter(u => u.puzzle?.isBot === false);
 
@@ -211,7 +217,7 @@ export const Admin = () => {
     // Navigate to user profile with game state marker
     const handleProfileClick = (username) => {
         sessionStorage.setItem('fromAdmin', 'true');
-        navigate(`/profile/${username}`);
+        navigate(`/profile/${encodeURIComponent(username)}`);
     };
 
     const allUsersCorrectlyClassified =
