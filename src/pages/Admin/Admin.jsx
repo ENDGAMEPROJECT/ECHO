@@ -32,6 +32,23 @@ const normalizeClassification = (value) => {
  * Players classify 5 randomly selected users (3 bots + 2 humans).
  * Correct classifications unlock a quiz. Perfect score completes the challenge.
  */
+/* "Name: the explanation" — bold up to the first colon, plain after it.
+ *
+ * Split on every colon and taking [1] threw away everything past a second
+ * one, so a warning sign explained as "Danger: act now" lost "act now" the
+ * moment a teacher wrote another colon anywhere in the sentence. */
+const labelled = (text) => {
+  const line = String(text ?? "");
+  const at = line.indexOf(":");
+  if (at < 0) return line;
+  return (
+    <>
+      <strong>{line.slice(0, at + 1)}</strong>
+      {line.slice(at + 1)}
+    </>
+  );
+};
+
 export const Admin = () => {
     const { t } = useTranslation();
     const { userState } = useUser();
@@ -441,11 +458,11 @@ export const Admin = () => {
                         </div>
                         <div className="hint-modal-content">
                             <ul>
-                                <li><strong>{t('admin.hintContent.emotions').split(':')[0]}:</strong> {t('admin.hintContent.emotions').split(':')[1]}</li>
-                                <li><strong>{t('admin.hintContent.targetAudience').split(':')[0]}:</strong> {t('admin.hintContent.targetAudience').split(':')[1]}</li>
-                                <li><strong>{t('admin.hintContent.temporalActivity').split(':')[0]}:</strong> {t('admin.hintContent.temporalActivity').split(':')[1]}</li>
-                                <li><strong>{t('admin.hintContent.abnormalRatio').split(':')[0]}:</strong> {t('admin.hintContent.abnormalRatio').split(':')[1]}</li>
-                                <li><strong>{t('admin.hintContent.recentAccount').split(':')[0]}:</strong> {t('admin.hintContent.recentAccount').split(':')[1]}</li>
+                                <li>{labelled(t('admin.hintContent.emotions'))}</li>
+                                <li>{labelled(t('admin.hintContent.targetAudience'))}</li>
+                                <li>{labelled(t('admin.hintContent.temporalActivity'))}</li>
+                                <li>{labelled(t('admin.hintContent.abnormalRatio'))}</li>
+                                <li>{labelled(t('admin.hintContent.recentAccount'))}</li>
                             </ul>
                         </div>
                     </div>

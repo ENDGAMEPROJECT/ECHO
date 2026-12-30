@@ -324,7 +324,7 @@ export const HintsApp = () => {
                       }}
                     >
                       <FaLightbulb className="hints-context-icon" />
-                      <span>{hint.context}</span>
+                      <span>{withRoomVariables(hint.context)}</span>
                     </button>
                   </li>
                 ))}
