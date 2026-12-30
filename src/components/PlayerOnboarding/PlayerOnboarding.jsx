@@ -34,6 +34,43 @@ import { assetPath } from "../../utils/assetPath";
 let _cachedName = "";
 let _cachedAge = "";
 
+/* A room setting a teacher writes once per language: room.json holds
+   {"en": "ECHO", "es": "ECO"}, and a screen needs the one it is showing.
+   A plain string is a room that only ever had one. */
+const localisedSetting = (value, lang) => {
+  if (value == null || value === "") return null;
+  if (typeof value === "string") return value;
+  if (typeof value === "object") return value[lang] ?? Object.values(value).find(Boolean) ?? null;
+  return String(value);
+};
+
+/* The languages this room offers, and how to name them.
+ *
+ * These were four buttons written out by hand, so a room that added a fifth
+ * language translated everything into it and then never offered it to a
+ * player. The list now comes from the room; the flag is a picture we have for
+ * the four the project ships, and a language without one simply shows its
+ * name. */
+const LANGUAGE_FLAG = { en: "gb", es: "es", fi: "fi", sr: "rs" };
+
+const offeredLanguages = (i18n) => {
+  const offered = i18n?.options?.supportedLngs;
+  /* i18next appends "cimode", its own debugging pseudo-language. */
+  return (Array.isArray(offered) ? offered : []).filter((code) => code && code !== "cimode");
+};
+
+/* Its own name for itself — "Deutsch", not "German" — with the code as the
+   last resort for anything Intl does not know. */
+const languageName = (code) => {
+  try {
+    const name = new Intl.DisplayNames([code], { type: "language" }).of(code);
+    if (name && name.toLowerCase() !== code.toLowerCase()) {
+      return name.charAt(0).toUpperCase() + name.slice(1);
+    }
+  } catch {}
+  return code.toUpperCase();
+};
+
 export const PlayerOnboarding = ({ onComplete }) => {
   // i18n hook - t() for translations, i18n for language configuration and change
   const { i18n, t } = useTranslation();
@@ -143,7 +180,10 @@ export const PlayerOnboarding = ({ onComplete }) => {
   /* The room's own name for its network, falling back to the dictionary's.
      The editor offers "Social network name" and nothing read it: a room could
      call itself anything and the screens still said ECHO. */
-  const appName = roomSetting("branding.appName", t("header.appName", { lng: selectedLanguage }));
+  const appName = localisedSetting(
+    roomSetting("branding.appName", null),
+    selectedLanguage,
+  ) ?? t("header.appName", { lng: selectedLanguage });
 
   /**
    * Builds absolute path to intro video file
@@ -686,51 +726,27 @@ export const PlayerOnboarding = ({ onComplete }) => {
                   <label className="onboarding-label">{tx("playerOnboarding.languageLabel")}</label>
                   {/* Grid of language options with country flags */}
                   <div className="language-grid">
-                    {/* Spanish language button with ES flag */}
-                    {i18n.options.supportedLngs.includes("es") && <button
-                      type="button"
-                      // Highlight selected language
-                      className={`language-option ${selectedLanguage === "es" ? "selected" : ""}`}
-                      onClick={() => setSelectedLanguage("es")}
-                    >
-                      <img src={assetPath("/assets/flags/es.png")} alt="ES" className="language-flag" />
-                      <span className="language-name">Español</span>
-                    </button>}
-
-                    {/* English language button with GB flag */}
-                    {i18n.options.supportedLngs.includes("en") && <button
-                      type="button"
-                      // Highlight selected language
-                      className={`language-option ${selectedLanguage === "en" ? "selected" : ""}`}
-                      onClick={() => setSelectedLanguage("en")}
-                    >
-                      <img src={assetPath("/assets/flags/gb.png")} alt="GB" className="language-flag" />
-                      <span className="language-name">English</span>
-                    </button>}
-
-                    {/* Finnish language button with FI flag */}
-                    {i18n.options.supportedLngs.includes("fi") && <button
-                      type="button"
-                      // Highlight selected language
-                      className={`language-option ${selectedLanguage === "fi" ? "selected" : ""}`}
-                      onClick={() => setSelectedLanguage("fi")}
-                    >
-                      <img src={assetPath("/assets/flags/fi.png")} alt="FI" className="language-flag" />
-                      <span className="language-name">Suomi</span>
-                    </button>}
-
-                    {/* Serbian language button with RS flag */}
-                    {i18n.options.supportedLngs.includes("sr") && <button
-                      type="button"
-                      // Highlight selected language
-                      className={`language-option ${selectedLanguage === "sr" ? "selected" : ""}`}
-                      onClick={() => setSelectedLanguage("sr")}
-                    >
-                      <img src={assetPath("/assets/flags/rs.png")} alt="RS" className="language-flag" />
-                      <span className="language-name">Српски</span>
-                    </button>}
+                    {offeredLanguages(i18n).map((code) => (
+                      <button
+                        key={code}
+                        type="button"
+                        // Highlight selected language
+                        className={`language-option ${selectedLanguage === code ? "selected" : ""}`}
+                        onClick={() => setSelectedLanguage(code)}
+                      >
+                        {LANGUAGE_FLAG[code] && (
+                          <img
+                            src={assetPath(`/assets/flags/${LANGUAGE_FLAG[code]}.png`)}
+                            alt={code.toUpperCase()}
+                            className="language-flag"
+                          />
+                        )}
+                        <span className="language-name">{languageName(code)}</span>
+                      </button>
+                    ))}
                   </div>
-                </div>)}
+                </div>
+              )}
 
               {/* What leaves the browser, said before anything does — and only
                   when something actually does: with no analytics server
