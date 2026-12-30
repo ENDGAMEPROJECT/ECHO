@@ -100,6 +100,34 @@ for (const lang of LANGS) {
   }
 }
 
+/* ---- 3. No text hands out the login as a literal ----
+   The room's username and password are settings a teacher changes, and the
+   game fills them into any text written {{credentials.username}} /
+   {{credentials.password}}. Spelled out instead, the briefing and the hints
+   go on giving last term's login, and players are locked out of a room whose
+   password works perfectly. */
+const DEFAULTS = { 'credentials.username': 'echo', 'credentials.password': 'MintAI_mod' };
+const literal = (value) => new RegExp(`(^|[^A-Za-z0-9_])${value}([^A-Za-z0-9_]|$)`);
+
+for (const lang of LANGS) {
+  const brief = String(dictionaries[lang]?.messagesApp?.messages?.missionBrief?.content ?? '');
+  for (const [name, value] of Object.entries(DEFAULTS)) {
+    if (literal(value).test(brief)) {
+      fail(`${lang}: the mission brief writes "${value}" out. Use {{${name}}}, which the room fills in.`);
+    }
+  }
+  for (const [group, list] of Object.entries(hints[lang] ?? {})) {
+    for (const [index, hint] of (list ?? []).entries()) {
+      const clue = String(hint?.clue ?? '');
+      for (const [name, value] of Object.entries(DEFAULTS)) {
+        if (literal(value).test(clue)) {
+          fail(`${lang}: hint ${group}#${index + 1} writes "${value}" out. Use {{${name}}}.`);
+        }
+      }
+    }
+  }
+}
+
 /* ---- say so ---- */
 if (problems.length) {
   console.error(`✗ ${problems.length} problem(s) in the room's content:\n`);
