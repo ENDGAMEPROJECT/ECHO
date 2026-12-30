@@ -1,5 +1,5 @@
 import "./PlayerOnboarding.css";
-import { roomVideo } from "../../content/external.js";
+import { roomVideo, roomSetting } from "../../content/external.js";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 // xAPI tracker context for learning analytics - tracks player interactions
@@ -140,7 +140,10 @@ export const PlayerOnboarding = ({ onComplete }) => {
   // Submit button text for pre-test form
   const moderatorFormSubmit = t("playerOnboarding.moderatorFormSubmit", { lng: selectedLanguage });
   // App name for header (ECHO, L'Échos, etc. depending on language)
-  const appName = t("header.appName", { lng: selectedLanguage });
+  /* The room's own name for its network, falling back to the dictionary's.
+     The editor offers "Social network name" and nothing read it: a room could
+     call itself anything and the screens still said ECHO. */
+  const appName = roomSetting("branding.appName", t("header.appName", { lng: selectedLanguage }));
 
   /**
    * Builds absolute path to intro video file

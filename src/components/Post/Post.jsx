@@ -22,6 +22,22 @@ import { getTimeDifference } from "../../utils/date.jsx";
 import { assetPath } from "../../utils/assetPath";
 
 /**
+ * Is this post's attachment a video?
+ *
+ * `type` says so when the room's own data sets it. A picture a teacher
+ * uploaded carries no type — the editor asks for an image and nothing else —
+ * and the old test ("not the string image") sent it to a <video> element,
+ * where it rendered as nothing. So fall back to the file name, which is the
+ * only other thing that knows.
+ */
+const VIDEO_FILE = /\.(mp4|webm|ogv|mov|m4v)(\?|#|$)/i;
+const isVideoMedia = (post) => {
+  if (post?.type === "image") return false;
+  if (post?.type === "video") return true;
+  return VIDEO_FILE.test(String(post?.mediaUrl ?? ""));
+};
+
+/**
  * Post Component
  * 
  * Displays an individual post with user information, content, media, and interactions.
@@ -35,7 +51,8 @@ import { assetPath } from "../../utils/assetPath";
  * @param {boolean} [props.shouldFlash=false] - Whether to apply flash animation effect when component mounts
  * @returns {JSX.Element} Rendered post card with all interactive elements
  */
-export const Post = ({ post, shouldFlash = false }) => {
+export 
+const Post = ({ post, shouldFlash = false }) => {
   // Get i18n translation and current language for multilingual content support
   const { t, i18n } = useTranslation();
   
@@ -198,16 +215,14 @@ export const Post = ({ post, shouldFlash = false }) => {
 
         {/* POST MEDIA - video or image if attached to post */}
         <div className="media">
-          {/* Video with controls and autoplay/mute for better UX */}
-          {post?.mediaUrl && post.type !== "image" && (
+          {post?.mediaUrl && (isVideoMedia(post) ? (
+            /* Video with controls and autoplay/mute for better UX */
             <video controls autoPlay muted loop>
               <source src={assetPath(post?.mediaUrl)} />
             </video>
-          )}
-          {/* Image display */}
-          {post?.mediaUrl && post?.type === "image" && (
+          ) : (
             <img src={assetPath(post?.mediaUrl)} alt="" />
-          )}
+          ))}
         </div>
 
         {/* POST ACTIONS: Comments and Likes */}

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
 import { xapiEndpoint, xapiAuth } from "../content/config.js";
+import { roomSetting } from "../content/external.js";
 
 /**
  * XAPIContext - Learning analytics provider for xAPI statements
@@ -21,7 +22,19 @@ const getBasicAuthHeader = (authValue) => {
 const XAPI_AUTH_HEADER = () => getBasicAuthHeader(xapiAuth());
 
 // Base IRIs for ENDGAME project
+/* Where this room's statements live in the LRS.
+ *
+ * A room a teacher built is a different room: its results must not land on
+ * top of ours, or two schools' classes become one dataset. The editor asks
+ * for this ("Learning-analytics ID — give every room its own") and until now
+ * nothing read it: every id below was built from the constant, with "echo"
+ * baked in, whoever made the room.
+ *
+ * Read lazily, through a getter: the content bundle is fetched during boot,
+ * after this module has been evaluated. */
 const ENDGAME_BASE = "https://endgameproject.github.io/xapi";
+const DEFAULT_ROOM_BASE = `${ENDGAME_BASE}/escape-rooms/echo`;
+const roomBase = () => String(roomSetting("xapi.activityIdBase", DEFAULT_ROOM_BASE)).replace(/\/+$/, "");
 const RWTH_VERBS = "https://xapi.elearn.rwth-aachen.de/definitions/ide/verbs";
 const RWTH_ACTIVITIES = "https://xapi.elearn.rwth-aachen.de/definitions/seriousGames/activities";
 
@@ -123,70 +136,70 @@ export const XAPI_ACTIVITY_TYPES = {
 // ENDGAME ECHO escape room activities
 export const ECHO_ACTIVITIES = {
   GAME: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo`,
+    get id() { return `${roomBase()}`; },
     definition: {
       name: { en: "ECHO" },
       type: XAPI_ACTIVITY_TYPES.GAME,
     },
   },
   SOCIAL_APP: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/social-media-app`,
+    get id() { return `${roomBase()}/social-media-app`; },
     definition: {
       name: { en: "ECHO Social Media App" },
       type: XAPI_ACTIVITY_TYPES.GAME,
     },
   },
   PROFILE: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/profile`,
+    get id() { return `${roomBase()}/profile`; },
     definition: {
       name: { en: "ECHO Profile" },
       type: "http://adlnet.gov/expapi/activities/profile",
     },
   },
   INTRO: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/intro`,
+    get id() { return `${roomBase()}/intro`; },
     definition: {
       name: { en: "Intro" },
       type: XAPI_ACTIVITY_TYPES.LEVEL,
     },
   },
   PUZZLE_1: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/puzzle-1`,
+    get id() { return `${roomBase()}/puzzle-1`; },
     definition: {
       name: { en: "Puzzle 1 - Bot Detection" },
       type: XAPI_ACTIVITY_TYPES.PUZZLE,
     },
   },
   PUZZLE_2: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/puzzle-2`,
+    get id() { return `${roomBase()}/puzzle-2`; },
     definition: {
       name: { en: "Puzzle 2 - AI Content" },
       type: XAPI_ACTIVITY_TYPES.PUZZLE,
     },
   },
   PUZZLE_3: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/puzzle-3`,
+    get id() { return `${roomBase()}/puzzle-3`; },
     definition: {
       name: { en: "Puzzle 3 - AI Incorrect Uses" },
       type: XAPI_ACTIVITY_TYPES.PUZZLE,
     },
   },
   FINAL: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/final`,
+    get id() { return `${roomBase()}/final`; },
     definition: {
       name: { en: "Puzzle 4 - Community Note" },
       type: XAPI_ACTIVITY_TYPES.PUZZLE,
     },
   },
   FILES_APP: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/files-app`,
+    get id() { return `${roomBase()}/files-app`; },
     definition: {
       name: { en: "ECHO File Explorer" },
       type: XAPI_ACTIVITY_TYPES.GAME,
     },
   },
   SURVEY: {
-    id: `${ENDGAME_BASE}/escape-rooms/echo/survey`,
+    get id() { return `${roomBase()}/survey`; },
     definition: {
       name: { en: "ECHO Post-Game Survey" },
       type: "http://adlnet.gov/expapi/activities/survey",
