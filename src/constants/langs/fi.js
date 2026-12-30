@@ -63,7 +63,7 @@ export const fi = {
     "messages": {
       "missionBrief": {
         "subject": "🛡️ Epäilyttäviä käyttäjiä havaittu ECHOssa",
-        "content": "Moderaattori,\n\nECHO-verkko on havainnut useita epäilyttäviä käyttäjiä, jotka voivat olla disinformaatiota levittäviä botteja.\n\n Käytä tunnuksia: Käyttäjänimi: {{credentials.username}}. Salasana: MintAI_mod"
+        "content": "Moderaattori,\n\nECHO-verkko on havainnut useita epäilyttäviä käyttäjiä, jotka voivat olla disinformaatiota levittäviä botteja.\n\n Käytä tunnuksia: Käyttäjänimi: {{credentials.username}}. Salasana: {{credentials.password}}"
       },
       "challenge1": {
         "subject": "👥 Epäilyttävät tilit tunnistettu",
@@ -369,7 +369,7 @@ export const fi = {
     "submitButton": "Aloita peli",
     "pretestCounter": "valittu",
     "moderatorFormTitle": "Moderaattorilomake",
-    "moderatorFormDescription": "Osoita tietosi sosiaalisen median disinformaatiosta. Valitse {{count}} väitettä joiden arvelet olevan totta.",
+    "moderatorFormDescription": "Osoita tietosi sosiaalisen median disinformaatiosta. Valitse {{count}} väitettä, joiden arvelet olevan totta.",
     "moderatorFormSubmit": "Lähetä"
   },
   "survey": {

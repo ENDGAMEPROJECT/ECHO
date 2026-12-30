@@ -56,7 +56,7 @@ for (const lang of LANGS) {
   });
 }
 
-/* ---- 2. No hint names how many statements to pick ----
+/* ---- 2. Nothing names how many statements to pick ----
    CommunityNote.jsx counts the statements marked correct and tells the player
    the number itself, so a hint that repeats it is a copy that can disagree —
    and a room with its own statements (a content bundle) changes the count
@@ -71,6 +71,21 @@ const COUNT_WORDS = {
    is not mistaken for a count of statements. */
 const STATEMENT_WORDS = /(statement|afirmaci|väit|tvrdnj)/i;
 
+/* The same mistake, one screen earlier: the Moderator Form is told how many
+   statements to ask for (`count` is passed to t()), but the text used to spell
+   "five" out, so a teacher who changed the list got a form asking for a number
+   nobody could satisfy. */
+for (const lang of LANGS) {
+  const required = (statements[lang] ?? []).filter((s) => s.correct).length;
+  const text = String(dictionaries[lang]?.playerOnboarding?.moderatorFormDescription ?? '');
+  const words = COUNT_WORDS[lang].join('|');
+  const named = text.match(new RegExp(`\\b(\\d+|${words})\\b`, 'i'));
+  if (named && !text.includes('{{count}}')) {
+    fail(`${lang}: the Moderator Form says "${named[1]}" where the room counts the statements itself `
+      + `(${required} are marked correct) — use {{count}}, which the form already passes in`);
+  }
+}
+
 for (const lang of LANGS) {
   const correct = (statements[lang] ?? []).filter((s) => s.correct).length;
   for (const [index, hint] of (hints[lang]?.['4'] ?? []).entries()) {
@@ -81,6 +96,34 @@ for (const lang of LANGS) {
     if (named) {
       fail(`${lang}: puzzle 4 hint #${index + 1} says "${named[1]}" where the room counts the statements itself `
         + `(${correct} are marked correct) — say that the form tells the player how many`);
+    }
+  }
+}
+
+/* ---- 3. No text hands out the login as a literal ----
+   The room's username and password are settings a teacher changes, and the
+   game fills them into any text written {{credentials.username}} /
+   {{credentials.password}}. Spelled out instead, the briefing and the hints
+   go on giving last term's login, and players are locked out of a room whose
+   password works perfectly. */
+const DEFAULTS = { 'credentials.username': 'echo', 'credentials.password': 'MintAI_mod' };
+const literal = (value) => new RegExp(`(^|[^A-Za-z0-9_])${value}([^A-Za-z0-9_]|$)`);
+
+for (const lang of LANGS) {
+  const brief = String(dictionaries[lang]?.messagesApp?.messages?.missionBrief?.content ?? '');
+  for (const [name, value] of Object.entries(DEFAULTS)) {
+    if (literal(value).test(brief)) {
+      fail(`${lang}: the mission brief writes "${value}" out. Use {{${name}}}, which the room fills in.`);
+    }
+  }
+  for (const [group, list] of Object.entries(hints[lang] ?? {})) {
+    for (const [index, hint] of (list ?? []).entries()) {
+      const clue = String(hint?.clue ?? '');
+      for (const [name, value] of Object.entries(DEFAULTS)) {
+        if (literal(value).test(clue)) {
+          fail(`${lang}: hint ${group}#${index + 1} writes "${value}" out. Use {{${name}}}.`);
+        }
+      }
     }
   }
 }

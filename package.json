@@ -38,7 +38,8 @@
     "deploy": "npm run build:gh-pages && gh-pages -d dist",
     "test": "...",
     "update-i18n": "node scripts/download_from_excel.mjs && node scripts/content-check.mjs",
-    "update-i18n-inverse": "node scripts/js_to_csv.mjs"
+    "update-i18n-inverse": "node scripts/js_to_csv.mjs",
+    "check:selection": "node scripts/selection-check.mjs"
   },
   "eslintConfig": {
     "extends": [
