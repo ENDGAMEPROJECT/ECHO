@@ -313,7 +313,7 @@ export const fi = {
       "status": "RATKAISTU",
       "note": "Verkko on suojattu. Hienoa työtä!"
     },
-    "timerExpiredContinue": "Aika on loppunut. Voit silti suorittaa haasteet loppuun ja edetä viimeiseen haasteeseen.",
+    "timerExpiredContinue": "Aika on loppunut. Jatka viimeiseen haasteeseen, vaikka et onnistunut hallitsemaan disinformaatiota.",
     "completionTimeMsg": "Suoritit pakohuoneen {{minutes}} minuutissa ja {{seconds}} sekunnissa!"
   },
   "errors": {
@@ -336,7 +336,7 @@ export const fi = {
     },
     "back": "Takaisin",
     "rewatchIntro": "Katso esittelyvideo uudelleen",
-    "noHints": "Tähän haasteeseen ei ole vihjeitä."
+    "noHints": "Tälle haasteelle ei ole vielä vihjeitä."
   },
   "filesApp": {
     "title": "Tiedostonhallinta",

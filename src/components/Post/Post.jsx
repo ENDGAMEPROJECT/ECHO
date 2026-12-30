@@ -21,6 +21,44 @@ import { Comment } from "./components/Comment/Comment";
 import { getTimeDifference } from "../../utils/date.jsx";
 import { assetPath } from "../../utils/assetPath";
 
+/* The like count, as a count or as whatever the teacher wrote.
+ *
+ * A number (or a shorthand the room itself uses, like "4.8k") is formatted.
+ * Anything else is text someone chose on purpose — "500+", "many", "∞" — and
+ * parseFloat used to turn those into 500 and 0 respectively, quietly editing
+ * the room's copy. */
+const formatLikes = (raw) => {
+  if (raw == null || raw === "") return "0";
+  let num = null;
+  if (typeof raw === "number") num = raw;
+  else {
+    const s = String(raw).trim().toLowerCase();
+    if (/^\d+(\.\d+)?$/.test(s)) num = Number(s);
+    else if (/^\d+(\.\d+)?m$/.test(s)) num = parseFloat(s) * 1_000_000;
+    else if (/^\d+(\.\d+)?k$/.test(s)) num = parseFloat(s) * 1_000;
+    else return String(raw);
+  }
+  if (num >= 1_000_000) return (num / 1_000_000).toFixed(num % 1_000_000 === 0 ? 0 : 1).replace(/\.0$/, "") + "M";
+  if (num >= 1_000) return (num / 1_000).toFixed(num % 1_000 === 0 ? 0 : 1).replace(/\.0$/, "") + "k";
+  return String(num);
+};
+
+/**
+ * Is this post's attachment a video?
+ *
+ * `type` says so when the room's own data sets it. A picture a teacher
+ * uploaded carries no type — the editor asks for an image and nothing else —
+ * and the old test ("not the string image") sent it to a <video> element,
+ * where it rendered as nothing. So fall back to the file name, which is the
+ * only other thing that knows.
+ */
+const VIDEO_FILE = /\.(mp4|webm|ogv|mov|m4v)(\?|#|$)/i;
+const isVideoMedia = (post) => {
+  if (post?.type === "image") return false;
+  if (post?.type === "video") return true;
+  return VIDEO_FILE.test(String(post?.mediaUrl ?? ""));
+};
+
 /**
  * Post Component
  * 
@@ -35,7 +73,8 @@ import { assetPath } from "../../utils/assetPath";
  * @param {boolean} [props.shouldFlash=false] - Whether to apply flash animation effect when component mounts
  * @returns {JSX.Element} Rendered post card with all interactive elements
  */
-export const Post = ({ post, shouldFlash = false }) => {
+export 
+const Post = ({ post, shouldFlash = false }) => {
   // Get i18n translation and current language for multilingual content support
   const { t, i18n } = useTranslation();
   
@@ -198,16 +237,14 @@ export const Post = ({ post, shouldFlash = false }) => {
 
         {/* POST MEDIA - video or image if attached to post */}
         <div className="media">
-          {/* Video with controls and autoplay/mute for better UX */}
-          {post?.mediaUrl && post.type !== "image" && (
+          {post?.mediaUrl && (isVideoMedia(post) ? (
+            /* Video with controls and autoplay/mute for better UX */
             <video controls autoPlay muted loop>
               <source src={assetPath(post?.mediaUrl)} />
             </video>
-          )}
-          {/* Image display */}
-          {post?.mediaUrl && post?.type === "image" && (
+          ) : (
             <img src={assetPath(post?.mediaUrl)} alt="" />
-          )}
+          ))}
         </div>
 
         {/* POST ACTIONS: Comments and Likes */}
@@ -250,15 +287,7 @@ export const Post = ({ post, shouldFlash = false }) => {
               )}
               
               {/* Like count with formatting (e.g., 1.2M, 3.5k, 125) */}
-              <span>{(() => {
-                const raw = post?.likes?.likeCount ?? 0;
-                if (typeof raw === "string") return raw;
-                const num = typeof raw === "number" ? raw : 0;
-                // Format large numbers for display
-                if (num >= 1_000_000) return (num / 1_000_000).toFixed(num % 1_000_000 === 0 ? 0 : 1).replace(/\.0$/, "") + "M";
-                if (num >= 1_000) return (num / 1_000).toFixed(num % 1_000 === 0 ? 0 : 1).replace(/\.0$/, "") + "k";
-                return String(num);
-              })()}</span>
+              <span>{formatLikes(post?.likes?.likeCount)}</span>
             </div>
           </Slide>
         </div>

@@ -15,7 +15,6 @@ import { Navbar } from "../../components/Navbar/Navbar";
 import { StatsPanel } from "../../components/StatsPanel/StatsPanel";
 import { RxInfoCircled } from "../../utils/icons.jsx";
 import { assetPath } from "../../utils/assetPath";
-import { splitAtFirstColon } from "../../utils/i18nHelpers.jsx";
 
 const CLASSIFICATION = {
     YES: 'yes',
@@ -33,6 +32,23 @@ const normalizeClassification = (value) => {
  * Players classify 5 randomly selected users (3 bots + 2 humans).
  * Correct classifications unlock a quiz. Perfect score completes the challenge.
  */
+/* "Name: the explanation" — bold up to the first colon, plain after it.
+ *
+ * Split on every colon and taking [1] threw away everything past a second
+ * one, so a warning sign explained as "Danger: act now" lost "act now" the
+ * moment a teacher wrote another colon anywhere in the sentence. */
+const labelled = (text) => {
+  const line = String(text ?? "");
+  const at = line.indexOf(":");
+  if (at < 0) return line;
+  return (
+    <>
+      <strong>{line.slice(0, at + 1)}</strong>
+      {line.slice(at + 1)}
+    </>
+  );
+};
+
 export const Admin = () => {
     const { t } = useTranslation();
     const { userState } = useUser();
@@ -445,15 +461,11 @@ export const Admin = () => {
                         </div>
                         <div className="hint-modal-content">
                             <ul>
-                                {['emotions', 'targetAudience', 'temporalActivity', 'abnormalRatio', 'recentAccount'].map((key) => {
-                                    const [label, description] = splitAtFirstColon(t(`admin.hintContent.${key}`));
-                                    return (
-                                        <li key={key}>
-                                            <strong>{description ? `${label}:` : label}</strong>
-                                            {description ? ` ${description}` : null}
-                                        </li>
-                                    );
-                                })}
+                                <li>{labelled(t('admin.hintContent.emotions'))}</li>
+                                <li>{labelled(t('admin.hintContent.targetAudience'))}</li>
+                                <li>{labelled(t('admin.hintContent.temporalActivity'))}</li>
+                                <li>{labelled(t('admin.hintContent.abnormalRatio'))}</li>
+                                <li>{labelled(t('admin.hintContent.recentAccount'))}</li>
                             </ul>
                         </div>
                     </div>

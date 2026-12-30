@@ -13,7 +13,7 @@ import { FaTimes, FaMinus, FaLightbulb, FaChevronLeft, FaPlay } from "react-icon
 import hintsDataRaw from "./HintsData.json";
 import { externalHints } from "../../content/external.js";
 // Import xAPI tracking for learning analytics
-import { useXAPI, XAPI_VERBS, gameBase } from "../../contexts/XAPIProvider";
+import { useXAPI, XAPI_VERBS, roomBase } from "../../contexts/XAPIProvider";
 // Import utility function to resolve asset paths
 import { assetPath } from "../../utils/assetPath";
 import { RoomVideo } from "../RoomVideo/RoomVideo.jsx";
@@ -141,7 +141,7 @@ export const HintsApp = () => {
    * @param {string} hintTitle - The context/title of the hint
    */
   const trackHintAsked = async (puzzleId, hintIdx, hintTitle) => {
-    const base = gameBase();
+    const base = roomBase();
     // Send xAPI statement indicating a hint was requested
     await sendStatement(
       XAPI_VERBS.ASKED,

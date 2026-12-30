@@ -1,5 +1,5 @@
 import "./PlayerOnboarding.css";
-import { roomAppName, roomTitle, roomVideo } from "../../content/external.js";
+import { roomTitle, roomVideo, roomSetting } from "../../content/external.js";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 // xAPI tracker context for learning analytics - tracks player interactions
@@ -35,21 +35,42 @@ import { RoomVideo, isEmbedVideoUrl } from "../RoomVideo/RoomVideo.jsx";
 let _cachedName = "";
 let _cachedAge = "";
 
-const BUILTIN_LANGUAGES = [
-  { code: "es", name: "Español", flag: "/assets/flags/es.png", alt: "ES" },
-  { code: "en", name: "English", flag: "/assets/flags/gb.png", alt: "GB" },
-  { code: "fi", name: "Suomi", flag: "/assets/flags/fi.png", alt: "FI" },
-  { code: "sr", name: "Српски", flag: "/assets/flags/rs.png", alt: "RS" },
-];
 const BUILTIN_VIDEO_LANGS = ["es", "en", "fi", "sr"];
 
-const getLanguageDisplayName = (code) => {
+/* A room setting a teacher writes once per language: room.json holds
+   {"en": "ECHO", "es": "ECO"}, and a screen needs the one it is showing.
+   A plain string is a room that only ever had one. */
+const localisedSetting = (value, lang) => {
+  if (value == null || value === "") return null;
+  if (typeof value === "string") return value;
+  if (typeof value === "object") return value[lang] ?? Object.values(value).find(Boolean) ?? null;
+  return String(value);
+};
+
+/* The languages this room offers, and how to name them.
+ *
+ * These were four buttons written out by hand, so a room that added a fifth
+ * language translated everything into it and then never offered it to a
+ * player. The list now comes from the room; the flag is a picture we have for
+ * the four the project ships, and a language without one simply shows its
+ * name. */
+const LANGUAGE_FLAG = { en: "gb", es: "es", fi: "fi", sr: "rs" };
+
+const offeredLanguages = (i18n) => {
+  const offered = i18n?.options?.supportedLngs;
+  /* i18next appends "cimode", its own debugging pseudo-language. */
+  return (Array.isArray(offered) ? offered : []).filter((code) => code && code !== "cimode");
+};
+
+/* Its own name for itself — "Deutsch", not "German" — with the code as the
+   last resort for anything Intl does not know. */
+const languageName = (code) => {
   try {
-    const raw = new Intl.DisplayNames([code], { type: "language" }).of(code);
-    if (raw) return raw.charAt(0).toUpperCase() + raw.slice(1);
-  } catch {
-    // Fallback to uppercase code if Intl.DisplayNames rejects code
-  }
+    const name = new Intl.DisplayNames([code], { type: "language" }).of(code);
+    if (name && name.toLowerCase() !== code.toLowerCase()) {
+      return name.charAt(0).toUpperCase() + name.slice(1);
+    }
+  } catch {}
   return code.toUpperCase();
 };
 
@@ -83,16 +104,6 @@ export const PlayerOnboarding = ({ onComplete }) => {
   const [needsTapToPlay, setNeedsTapToPlay] = useState(true);
   // Track if intro videos are paused during playback
   const [isPaused, setIsPaused] = useState(false);
-
-  const languageOptions = useMemo(() => {
-    const supported = (i18n.options.supportedLngs || []).filter((l) => l && l !== "cimode");
-    const builtinMap = new Map(BUILTIN_LANGUAGES.map((item) => [item.code, item]));
-    const orderedBuiltins = BUILTIN_LANGUAGES.filter((item) => supported.includes(item.code));
-    const extras = supported
-      .filter((code) => !builtinMap.has(code))
-      .map((code) => ({ code, name: getLanguageDisplayName(code), flag: null, alt: "" }));
-    return [...orderedBuiltins, ...extras];
-  }, [i18n.options.supportedLngs]);
 
   // Translation helper - gets text in selectedLanguage with fallback to global t()
   const tx = (key, options = {}) => t(key, { lng: selectedLanguage, ...options });
@@ -171,7 +182,13 @@ export const PlayerOnboarding = ({ onComplete }) => {
   // Submit button text for pre-test form
   const moderatorFormSubmit = t("playerOnboarding.moderatorFormSubmit", { lng: selectedLanguage });
   // App name for header (ECHO, L'Échos, etc. depending on language)
-  const appName = roomAppName(selectedLanguage, t("header.appName", { lng: selectedLanguage }));
+  /* The room's own name for its network, falling back to the dictionary's.
+     The editor offers "Social network name" and nothing read it: a room could
+     call itself anything and the screens still said ECHO. */
+  const appName = localisedSetting(
+    roomSetting("branding.appName", null),
+    selectedLanguage,
+  ) ?? t("header.appName", { lng: selectedLanguage });
 
   useEffect(() => {
     const title = roomTitle(selectedLanguage);
@@ -717,27 +734,35 @@ export const PlayerOnboarding = ({ onComplete }) => {
                 {errors.age && <span className="onboarding-error">{errors.age}</span>}
               </div>
               {/* Language selection grid - shown only if languages configured */}
-              {languageOptions.length > 0 && (
+              {offeredLanguages(i18n).length > 0 && (
                 <div className="onboarding-field">
                   <label className="onboarding-label">{tx("playerOnboarding.languageLabel")}</label>
                   {/* Grid of language options with country flags */}
                   <div className="language-grid">
-                    {languageOptions.map(({ code, name, flag, alt }) => (
+                    {offeredLanguages(i18n).map((code) => (
                       <button
                         key={code}
                         type="button"
+                        // Highlight selected language
                         className={`language-option ${selectedLanguage === code ? "selected" : ""}`}
                         onClick={() => {
                           setSelectedLanguage(code);
                           localStorage.setItem("echo:playerLanguage", code);
                         }}
                       >
-                        {flag && <img src={assetPath(flag)} alt={alt} className="language-flag" />}
-                        <span className="language-name">{name}</span>
+                        {LANGUAGE_FLAG[code] && (
+                          <img
+                            src={assetPath(`/assets/flags/${LANGUAGE_FLAG[code]}.png`)}
+                            alt={code.toUpperCase()}
+                            className="language-flag"
+                          />
+                        )}
+                        <span className="language-name">{languageName(code)}</span>
                       </button>
                     ))}
                   </div>
-                </div>)}
+                </div>
+              )}
 
               {/* What leaves the browser, said before anything does — and only
                   when something actually does: with no analytics server

@@ -313,7 +313,7 @@ export const sr = {
       "status": "REŠENO",
       "note": "Mreža je zaštićena. Odličan rad!"
     },
-    "timerExpiredContinue": "Vreme je isteklo. I dalje možeš da završiš izazove i stigneš do završnog izazova.",
+    "timerExpiredContinue": "Vreme je isteklo. Nastavi do završnog izazova čak i ako nisi uspeo/la da kontrolišeš dezinformacije.",
     "completionTimeMsg": "Escape room ste završili za {{minutes}} minuta i {{seconds}} sekundi!"
   },
   "errors": {
@@ -336,7 +336,7 @@ export const sr = {
     },
     "back": "Nazad",
     "rewatchIntro": "Ponovo pogledajte uvodni video",
-    "noHints": "Nema saveta za ovaj izazov."
+    "noHints": "Za ovaj izazov još nema saveta."
   },
   "filesApp": {
     "title": "Istraživač datoteka",

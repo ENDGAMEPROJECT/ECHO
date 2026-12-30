@@ -22,13 +22,21 @@ const getBasicAuthHeader = (authValue) => {
 const XAPI_AUTH_HEADER = () => getBasicAuthHeader(xapiAuth());
 
 // Base IRIs for ENDGAME project
+/* Where this room's statements live in the LRS.
+ *
+ * A room a teacher built is a different room: its results must not land on
+ * top of ours, or two schools' classes become one dataset. The editor asks
+ * for this ("Learning-analytics ID — give every room its own") and until now
+ * nothing read it: every id below was built from the constant, with "echo"
+ * baked in, whoever made the room.
+ *
+ * Read lazily, through a getter: the content bundle is fetched during boot,
+ * after this module has been evaluated. */
 const ENDGAME_BASE = "https://endgameproject.github.io/xapi";
-const DEFAULT_ACTIVITY_ID_BASE = `${ENDGAME_BASE}/escape-rooms/echo`;
+const DEFAULT_ROOM_BASE = `${ENDGAME_BASE}/escape-rooms/echo`;
+export const roomBase = () => String(roomSetting("xapi.activityIdBase", DEFAULT_ROOM_BASE)).replace(/\/+$/, "");
 const RWTH_VERBS = "https://xapi.elearn.rwth-aachen.de/definitions/ide/verbs";
 const RWTH_ACTIVITIES = "https://xapi.elearn.rwth-aachen.de/definitions/seriousGames/activities";
-
-export const gameBase = () =>
-  String(roomSetting("xapi.activityIdBase", DEFAULT_ACTIVITY_ID_BASE)).replace(/\/+$/, "");
 
 // Common xAPI verbs
 export const XAPI_VERBS = {
@@ -127,95 +135,75 @@ export const XAPI_ACTIVITY_TYPES = {
 
 // ENDGAME ECHO escape room activities (resolved at use time so bundle settings apply)
 export const ECHO_ACTIVITIES = {
-  get GAME() {
-    return {
-      id: gameBase(),
-      definition: {
-        name: { en: "ECHO" },
-        type: XAPI_ACTIVITY_TYPES.GAME,
-      },
-    };
+  GAME: {
+    get id() { return `${roomBase()}`; },
+    definition: {
+      name: { en: "ECHO" },
+      type: XAPI_ACTIVITY_TYPES.GAME,
+    },
   },
-  get SOCIAL_APP() {
-    return {
-      id: `${gameBase()}/social-media-app`,
-      definition: {
-        name: { en: "ECHO Social Media App" },
-        type: XAPI_ACTIVITY_TYPES.GAME,
-      },
-    };
+  SOCIAL_APP: {
+    get id() { return `${roomBase()}/social-media-app`; },
+    definition: {
+      name: { en: "ECHO Social Media App" },
+      type: XAPI_ACTIVITY_TYPES.GAME,
+    },
   },
-  get PROFILE() {
-    return {
-      id: `${gameBase()}/profile`,
-      definition: {
-        name: { en: "ECHO Profile" },
-        type: "http://adlnet.gov/expapi/activities/profile",
-      },
-    };
+  PROFILE: {
+    get id() { return `${roomBase()}/profile`; },
+    definition: {
+      name: { en: "ECHO Profile" },
+      type: "http://adlnet.gov/expapi/activities/profile",
+    },
   },
-  get INTRO() {
-    return {
-      id: `${gameBase()}/intro`,
-      definition: {
-        name: { en: "Intro" },
-        type: XAPI_ACTIVITY_TYPES.LEVEL,
-      },
-    };
+  INTRO: {
+    get id() { return `${roomBase()}/intro`; },
+    definition: {
+      name: { en: "Intro" },
+      type: XAPI_ACTIVITY_TYPES.LEVEL,
+    },
   },
-  get PUZZLE_1() {
-    return {
-      id: `${gameBase()}/puzzle-1`,
-      definition: {
-        name: { en: "Puzzle 1 - Bot Detection" },
-        type: XAPI_ACTIVITY_TYPES.PUZZLE,
-      },
-    };
+  PUZZLE_1: {
+    get id() { return `${roomBase()}/puzzle-1`; },
+    definition: {
+      name: { en: "Puzzle 1 - Bot Detection" },
+      type: XAPI_ACTIVITY_TYPES.PUZZLE,
+    },
   },
-  get PUZZLE_2() {
-    return {
-      id: `${gameBase()}/puzzle-2`,
-      definition: {
-        name: { en: "Puzzle 2 - AI Content" },
-        type: XAPI_ACTIVITY_TYPES.PUZZLE,
-      },
-    };
+  PUZZLE_2: {
+    get id() { return `${roomBase()}/puzzle-2`; },
+    definition: {
+      name: { en: "Puzzle 2 - AI Content" },
+      type: XAPI_ACTIVITY_TYPES.PUZZLE,
+    },
   },
-  get PUZZLE_3() {
-    return {
-      id: `${gameBase()}/puzzle-3`,
-      definition: {
-        name: { en: "Puzzle 3 - AI Incorrect Uses" },
-        type: XAPI_ACTIVITY_TYPES.PUZZLE,
-      },
-    };
+  PUZZLE_3: {
+    get id() { return `${roomBase()}/puzzle-3`; },
+    definition: {
+      name: { en: "Puzzle 3 - AI Incorrect Uses" },
+      type: XAPI_ACTIVITY_TYPES.PUZZLE,
+    },
   },
-  get FINAL() {
-    return {
-      id: `${gameBase()}/final`,
-      definition: {
-        name: { en: "Puzzle 4 - Community Note" },
-        type: XAPI_ACTIVITY_TYPES.PUZZLE,
-      },
-    };
+  FINAL: {
+    get id() { return `${roomBase()}/final`; },
+    definition: {
+      name: { en: "Puzzle 4 - Community Note" },
+      type: XAPI_ACTIVITY_TYPES.PUZZLE,
+    },
   },
-  get FILES_APP() {
-    return {
-      id: `${gameBase()}/files-app`,
-      definition: {
-        name: { en: "ECHO File Explorer" },
-        type: XAPI_ACTIVITY_TYPES.GAME,
-      },
-    };
+  FILES_APP: {
+    get id() { return `${roomBase()}/files-app`; },
+    definition: {
+      name: { en: "ECHO File Explorer" },
+      type: XAPI_ACTIVITY_TYPES.GAME,
+    },
   },
-  get SURVEY() {
-    return {
-      id: `${gameBase()}/survey`,
-      definition: {
-        name: { en: "ECHO Post-Game Survey" },
-        type: "http://adlnet.gov/expapi/activities/survey",
-      },
-    };
+  SURVEY: {
+    get id() { return `${roomBase()}/survey`; },
+    definition: {
+      name: { en: "ECHO Post-Game Survey" },
+      type: "http://adlnet.gov/expapi/activities/survey",
+    },
   },
 };
 

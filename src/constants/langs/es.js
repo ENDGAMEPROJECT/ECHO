@@ -313,7 +313,7 @@ export const es = {
       "status": "RESUELTO",
       "note": "La red está protegida. ¡Buen trabajo!"
     },
-    "timerExpiredContinue": "Se acabó el tiempo. Aún puedes terminar los retos y llegar al reto final.",
+    "timerExpiredContinue": "Se acabó el tiempo. Continúa hasta el reto final a pesar de que no hayas podido controlar la desinformación.",
     "completionTimeMsg": "¡Has completado el escape room en {{minutes}} minutos y {{seconds}} segundos!"
   },
   "errors": {
@@ -336,7 +336,7 @@ export const es = {
     },
     "back": "Volver",
     "rewatchIntro": "Volver a ver vídeo de intro",
-    "noHints": "No hay pistas para este reto."
+    "noHints": "Todavía no hay pistas para este reto."
   },
   "filesApp": {
     "title": "Explorador de archivos",
