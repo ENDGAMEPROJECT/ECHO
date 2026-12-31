@@ -14,8 +14,45 @@ const DIRECT_MEDIA_EXT_RE = /\.(mp4|og[gv]|webm|mov|m4v|m3u8)(#t=[,\d+]+)?($|\?)
  */
 export function isEmbedVideoUrl(url) {
   if (typeof url !== "string" || !url) return false;
-  if (YOUTUBE_URL_RE.test(url)) return true;
-  return VIMEO_URL_RE.test(url) && !DIRECT_MEDIA_EXT_RE.test(url);
+  /* A file the browser can open itself stays with <video>: that is every video
+     the room carries, so an exported room keeps working with no internet. */
+  if (DIRECT_MEDIA_EXT_RE.test(url)) return false;
+  if (YOUTUBE_URL_RE.test(url) || VIMEO_URL_RE.test(url)) return true;
+  /* Anything else the player recognises -- Dailymotion and the rest -- is a
+     hosted page, which needs the embed too. Without this it would fall through
+     to <video> and show the player nothing at all. */
+  return Boolean(Player?.canPlay?.(url));
+}
+
+/* The eleven-character video id, out of any of the shapes YouTube hands a
+   teacher who presses Share, Embed, or copies the address bar. */
+const YT_ID_RE =
+  /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:embed\/|v\/|watch\/|shorts\/|live\/|watch\?v=|watch\?.+&v=))((?:\w|-){11})/i;
+
+/**
+ * YouTube's ordinary host sets advertising cookies and reports the viewer to
+ * Google as soon as the player loads, before anyone has pressed anything. The
+ * viewers here are school pupils, often minors, so the video is served from the
+ * privacy-enhanced host instead: the same video, but nothing is written until
+ * it is actually played.
+ *
+ * That host only serves /embed/, so the id is lifted out and a fresh address
+ * built -- handing it a "watch?v=" or "youtu.be" link verbatim would 404.
+ * Anything with no plain video id (a playlist, a channel), Vimeo, and files the
+ * room carries are all left exactly as they were.
+ *
+ * Passing the player `config.youtube.embedOptions.host` looks like it should do
+ * this and does not: react-player 2.12 still builds the iframe on www.youtube.com.
+ * Only the address decides, which is why this rewrites it.
+ */
+export function privacyFriendlyVideoUrl(url) {
+  if (typeof url !== "string" || !url) return url;
+  if (/youtube-nocookie\.com/i.test(url)) return url;
+  const id = url.match(YT_ID_RE);
+  if (!id) return url;
+  /* Keep a start time the teacher chose, when it is plain seconds. */
+  const at = url.match(/[?&](?:t|start)=(\d+)s?(?:&|$)/i);
+  return `https://www.youtube-nocookie.com/embed/${id[1]}${at ? `?start=${at[1]}` : ""}`;
 }
 
 // How long to wait for a YouTube or Vimeo video to start before letting the player tap it directly
@@ -101,7 +138,7 @@ const EmbedVideo = forwardRef(function EmbedVideo(
     <div className={className} style={wrapperStyle} onContextMenu={onContextMenu}>
       <Player
         ref={playerRef}
-        url={src}
+        url={privacyFriendlyVideoUrl(src)}
         playing={playing}
         controls={Boolean(controls)}
         playsinline={Boolean(playsInline)}
